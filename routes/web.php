@@ -1,0 +1,36 @@
+
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+USE App\Http\Livewire\Categorias;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+//si no esta registrado redireccionar a la pagina de login
+Route::get('/', function () {
+    if(Auth::check()){
+        return view('livewire.categorias');
+    }else{
+        return redirect()->to('/login');
+    }
+});
+
+
+
+//rura controlador DE LIVEWIRE
+Route::get('/categorias', Categorias::class)->name('render');
+
+
+Route::view('login','livewire.home');
+
