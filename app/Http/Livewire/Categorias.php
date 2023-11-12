@@ -2,24 +2,152 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\CategoriaModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Livewire\WithFileUploads;
 
 class Categorias extends Component
 {
+
+    use WithFileUploads;
+
+    public $categorias, $categoriaId, $categoriaNombre, $categoriaImagen, $categoriaEstado;
+    public $isOpen = false;
+    public $imagenCarga;
+    public $url;
+
+
     public function render()
     {
 
+        //obten la url de las imagenes para presentar
+        $this->url = asset('storage/categorias/');
+        $this->url = $this->url."/";
 
         //varifica si esta logueado
         if(Auth::check()){
             //optiene el usuario logueado
             $user = Auth::user();
+
+            $this->categorias = CategoriaModel::all();
+
+
             return view('livewire.categorias');
         }else{
             return redirect()->to('/login');
         }
+    }
 
+    public function create()
+    {
+
+
+        $this->resetInputFields();
+        $this->openModal();
+    }
+
+    public function openModal()
+    {
+        // $this->emit('table');
+        $this->emit('openModal');
+
+        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
 
     }
+
+    public function closeModal()
+    {
+        // $this->emit('table');
+        $this->emit('closeModal');
+
+        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+    }
+
+    private function resetInputFields()
+    {
+        $this->categoriaId = '';
+        $this->categoriaNombre = '';
+        $this->categoriaImagen = '';
+        $this->imagenCarga = null;
+        $this->categoriaEstado = 1;
+    }
+
+    public function store()
+    {
+
+        if($this->categoriaId == ''){
+            $this->validate([
+                'categoriaNombre' => 'required',
+                'categoriaEstado' => 'required',
+                'imagenCarga' => 'image|max:1024',
+            ]);
+        }else{
+            $this->validate([
+                'categoriaNombre' => 'required',
+                'categoriaEstado' => 'required',
+            ]);
+        }
+
+
+
+        if($this->imagenCarga != null){
+
+            $this->imagenCarga->store('categorias', 'public');
+            $this->categoriaImagen = $this->imagenCarga->hashName();
+
+        }
+
+
+
+        CategoriaModel::updateOrCreate(['id' => $this->categoriaId], [
+            'categoria' => $this->categoriaNombre,
+            'imagen' => $this->categoriaImagen,
+            'estado' => $this->categoriaEstado,
+        ]);
+
+        session()->flash('message',
+            $this->categoriaId ? 'Categoría actualizada.' : 'Categoría creada.');
+
+        $this->closeModal();
+        $this->resetInputFields();
+    }
+
+    public function edit($id)
+    {
+
+
+
+        $categoria = CategoriaModel::findOrFail($id);
+        $this->categoriaId = $id;
+        $this->categoriaNombre = $categoria->categoria;
+        $this->categoriaImagen = $categoria->imagen;
+        $this->categoriaEstado = $categoria->estado;
+
+        $this->openModal();
+    }
+
+    public function delete($id)
+    {
+        CategoriaModel::find($id)->delete();
+        session()->flash('message', 'Categoría eliminada.');
+    }
+
+    //ACTIVAR Y DESACTIVAR CATEGORIA
+    public function estado($id)
+    {
+        $categoria = CategoriaModel::findOrFail($id);
+        if ($categoria->estado == 1) {
+            $categoria->estado = 0;
+            $categoria->save();
+            session()->flash('message', 'Categoría desactivada.');
+        } else {
+            $categoria->estado = 1;
+            $categoria->save();
+            session()->flash('message', 'Categoría activada.');
+        }
+    }
+
+
 }

@@ -19,11 +19,15 @@
 	<!-- FAVICONS ICON -->
 	<link rel="shortcut icon" type="image/png" href="images/favicon.png">
 	<link href="tema/css2?family=Material+Icons" rel="stylesheet">
+    <link href="tema/xhtml/vendor/datatables/css/jquery.dataTables.min.css" rel="stylesheet">
 	<link href="tema/xhtml/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
    <link href="tema/xhtml/css/style.css" rel="stylesheet">
 
+   @livewireStyles
+
 </head>
 <body>
+
 
 
         <!--*******************
@@ -381,7 +385,7 @@
 
 </div>
 
-@livewireScripts
+
 
 <!--**********************************
     Main wrapper end
@@ -391,8 +395,22 @@
     Scripts
 ***********************************-->
 <!-- Required vendors -->
- <script src="tema/xhtml/vendor/global/global.min.js"></script>
+
+<script src="tema/xhtml/vendor/global/global.min.js"></script>
 <script src="tema/xhtml/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+
+ <!-- Datatable -->
+
+ <script src="tema/xhtml/vendor/datatables/js/jquery.dataTables.min.js"></script>
+ <script src="tema/xhtml/js/plugins-init/datatables.init.js"></script>
+
+ <script src="tema/xhtml/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+
+
+
+
+
+
  <script src="tema/xhtml/js/custom.js"></script>
 <script src="tema/xhtml/js/deznav-init.js"></script>
 <script src="tema/xhtml/js/demo.js"></script>
@@ -409,5 +427,7 @@
     }
 
 </script>
+
+@livewireScripts
 </body>
 </html>

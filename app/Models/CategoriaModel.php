@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class CategoriaModel extends Model
 {
     use HasFactory;
+
+    protected $table = 'categorias';
+
+    protected $fillable = [
+        'categoria',
+        'imagen',
+        'estado',
+    ];
+
+    public $timestamps = false;
 }

@@ -29,8 +29,7 @@ Route::get('/', function () {
 
 
 //rura controlador DE LIVEWIRE
-Route::get('/categorias', Categorias::class)->name('render');
-
+Route::view('/categorias', 'livewire.secciones.categorias')->name('categorias');
 
 Route::view('login','livewire.home');
 
