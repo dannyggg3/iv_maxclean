@@ -5,7 +5,6 @@ namespace App\Http\Livewire;
 use App\Models\CategoriaModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 use Livewire\WithFileUploads;
 
 class Categorias extends Component
@@ -13,10 +12,20 @@ class Categorias extends Component
 
     use WithFileUploads;
 
-    public $categorias, $categoriaId, $categoriaNombre, $categoriaImagen, $categoriaEstado;
+    public $categoriaId, $categoriaNombre, $categoriaImagen, $categoriaEstado, $buscar;
     public $isOpen = false;
     public $imagenCarga;
     public $url;
+
+    //filtros
+    public $fCategoria, $fEstado;
+
+
+
+    public function mount()
+    {
+        $this->rFiltros();
+    }
 
 
     public function render()
@@ -31,10 +40,24 @@ class Categorias extends Component
             //optiene el usuario logueado
             $user = Auth::user();
 
-            $this->categorias = CategoriaModel::all();
+            $query = CategoriaModel::query();
+
+            if ($this->fCategoria) {
+                $query->where('categoria', 'like', '%' . $this->fCategoria . '%');
+            }
+
+            if ($this->fEstado !== '') {
+                $query->where('estado', $this->fEstado);
+            }
 
 
-            return view('livewire.categorias');
+            // $this->categorias = CategoriaModel::all();
+
+
+            return view('livewire.categorias', [
+                'categorias' => $query->get()
+            ]);
+
         }else{
             return redirect()->to('/login');
         }
@@ -42,7 +65,6 @@ class Categorias extends Component
 
     public function create()
     {
-
 
         $this->resetInputFields();
         $this->openModal();
@@ -93,12 +115,9 @@ class Categorias extends Component
 
 
         if($this->imagenCarga != null){
-
             $this->imagenCarga->store('categorias', 'public');
             $this->categoriaImagen = $this->imagenCarga->hashName();
-
         }
-
 
 
         CategoriaModel::updateOrCreate(['id' => $this->categoriaId], [
@@ -116,8 +135,6 @@ class Categorias extends Component
 
     public function edit($id)
     {
-
-
 
         $categoria = CategoriaModel::findOrFail($id);
         $this->categoriaId = $id;
@@ -147,6 +164,13 @@ class Categorias extends Component
             $categoria->save();
             session()->flash('message', 'Categoría activada.');
         }
+    }
+
+
+    public function rFiltros(){
+        $this->fCategoria="";
+        $this->fEstado="";
+        // $this->categorias = CategoriaModel::all();
     }
 
 

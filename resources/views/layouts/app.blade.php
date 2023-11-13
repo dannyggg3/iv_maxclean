@@ -289,8 +289,8 @@
                     <span class="nav-text">Personas</span>
                     </a>
                     <ul aria-expanded="false">
-                        <li><a href="task.html">Clientes</a></li>
-                        <li><a href="task-summary.html">Proveedores</a></li>
+                        <li><a href="/clientes">Clientes</a></li>
+                        <li><a href="/proveedores">Proveedores</a></li>
                     </ul>
                 </li>
 

@@ -30,6 +30,8 @@ Route::get('/', function () {
 
 //rura controlador DE LIVEWIRE
 Route::view('/categorias', 'livewire.secciones.categorias')->name('categorias');
+Route::view('/clientes', 'livewire.secciones.clientes')->name('clientes');
+Route::view('/proveedores', 'livewire.secciones.proveedores')->name('proveedores');
 
 Route::view('login','livewire.home');
 

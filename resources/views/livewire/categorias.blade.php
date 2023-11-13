@@ -1,5 +1,43 @@
 
     <div class="row">
+
+        <div class="col-12">
+            <div class="filter cm-content-box box-primary">
+                <div class="content-title">
+                    <div class="cpa">
+                        <i class="fa-sharp fa-solid fa-filter me-2"></i>Filtrar
+                    </div>
+                    <div class="tools">
+                        <a href="javascript:void(0);" class="expand SlideToolHeader"><i class="fal fa-angle-down"></i></a>
+                    </div>
+                </div>
+                <div class="cm-content-body form excerpt">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-xl-3 col-sm-6">
+                                <input type="text" class="form-control mb-xl-0 mb-3" id="exampleFormControlInput1" placeholder="Categoría" wire:model="fCategoria">
+                            </div>
+                            <div class="col-xl-3  col-sm-6 mb-3 mb-xl-0">
+                                <select class="form-control default-select dashboard-select-2 h-auto wide" aria-label="Default select example" wire:model="fEstado">
+                                    <option selected>Estado</option>
+                                    <option value="1">Activo</option>
+                                    <option value="2">Inactivo</option>
+                                </select>
+                            </div>
+                            {{-- <div class="col-xl-3 col-sm-6">
+                                 <input class="form-control mb-xl-0 mb-3" type="text" id="datepicker">
+                            </div> --}}
+                            <div class="col-xl-3 col-sm-6">
+                                {{-- <button wire:click="filter_list" class="btn btn-info" title="Click here to Search" type="button"><i class="fa fa-search me-1"></i>Filtrar</button> --}}
+                                <button wire:click="rFiltros" class="btn btn-danger light" title="Click here to remove filter" type="button">Remover filtros</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
@@ -15,11 +53,11 @@
                 </div>
 
                 <div class="card-body">
-                    <!-- Botón para crear nueva categoría --><button wire:click="create" type="button" class="btn btn-primary">Crear Nueva Categoría</button>
-                     {{-- <button wire:click="create()" type="button" class="btn btn-primary">Crear Nueva Categoría</button> --}}
+                    <!-- Botón para crear nueva categoría -->
+                    <button wire:click="create" type="button" class="btn btn-primary">Crear Nueva Categoría</button>
 
                     <!-- Tabla de categorías -->
-                    <table class="table" id="myTable" >
+                    <table class="table"  >
                         <!-- ... cabezal de la tabla ... -->
                         <thead>
                             <tr>
@@ -116,21 +154,8 @@
             </div>
         </div>
 
-        {{-- MODAL ALERTA PARA DESACTIVAR A ACTIVAR  --}}
+
     </div>
-
-
-
-        <script type="text/javascript" data-turbo-eval="true" data-turbolinks-eval="true">
-            document.addEventListener('livewire:load', function () {
-                $('#myTable').DataTable();
-            });
-
-            window.addEventListener('refreshComponent', event => {
-                $(event.detail.componentName).DataTable()
-                console.log('Updated table : ' + event.detail.componentName)
-            })
-        </script>
 
       <script>
 
@@ -142,22 +167,6 @@
             window.livewire.on('closeModal', () => {
                 bootstrap.Modal.getInstance(document.getElementById('modalCrearEditar')).hide();
             });
-
-            // window.livewire.on('table', () => {
-
-            //     var table = $('#example').DataTable({
-            //     createdRow: function ( row, data, index ) {
-            //     $(row).addClass('selected')
-            //     } ,
-            //     language: {
-            //         paginate: {
-            //         next: '<i class="fa-solid fa-angle-right"></i>',
-            //         previous: '<i class="fa-solid fa-angle-left"></i>'
-            //         }
-            //     }
-            // });
-            // });
-
         });
     </script>
 
