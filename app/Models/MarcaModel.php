@@ -11,6 +11,8 @@ class MarcaModel extends Model
 
     protected $table = 'marcas'; // Asegúrate de que el nombre de la tabla sea correcto
 
+    public $timestamps = false;
+
     protected $fillable = [
         'marca',
         'imagen',

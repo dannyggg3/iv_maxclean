@@ -4,10 +4,10 @@ namespace App\Http\Livewire;
 
 use Livewire\Component;
 
-class Maecas extends Component
+class Empresa extends Component
 {
     public function render()
     {
-        return view('livewire.maecas');
+        return view('livewire.empresa');
     }
 }
