@@ -109,6 +109,12 @@ class Clientes extends Component
             'clienteTipoIdentificacion' => 'required',
         ]);
 
+        if(!$this->clienteId){
+            $this->validate([
+                'clienteDocumento' => 'required|unique:clientes,documento',
+            ]);
+        }
+
 
 
         ClientesModel::updateOrCreate(['id' => $this->clienteId], [

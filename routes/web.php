@@ -32,6 +32,7 @@ Route::get('/', function () {
 Route::view('/categorias', 'livewire.secciones.categorias')->name('categorias');
 Route::view('/clientes', 'livewire.secciones.clientes')->name('clientes');
 Route::view('/proveedores', 'livewire.secciones.proveedores')->name('proveedores');
+Route::view('/marcas', 'livewire.secciones.marcas')->name('marcas');
 
 Route::view('login','livewire.home');
 
