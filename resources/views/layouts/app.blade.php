@@ -14,7 +14,7 @@
 	<meta name="format-detection" content="telephone=no">
 
 	<!-- PAGE TITLE HERE -->
-	<title>W3CRM Customer Relationship Management</title>
+	<title>Maxclean</title>
 
 	<!-- FAVICONS ICON -->
 	<link rel="shortcut icon" type="image/png" href="images/favicon.png">
@@ -205,6 +205,7 @@
 
                 </li>
 
+
                 <li><a href="/marcas" class="" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -315,7 +316,7 @@
 
                 <li class="menu-title">CONFIGURACIONES</li>
 
-                <li><a href="core-hr.html" class="" aria-expanded="false">
+                <li><a href="/empresa" class="" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M2.5 18.3333V1.66666H17.5V18.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
@@ -332,6 +333,26 @@
 
                     </div>
                     <span class="nav-text">Empresa</span>
+                    </a>
+                </li>
+
+                <li><a href="/sucursales" class="" aria-expanded="false">
+                    <div class="menu-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.5 18.3333V1.66666H17.5V18.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2.5 5H17.5" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.66666 5V18.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.3333 5V18.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.66666 8.33333H10" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.66666 11.6667H10" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6.66666 15H10" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6667 15H13.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6667 11.6667H13.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.6667 8.33333H13.3333" stroke="#888888" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+
+                    </div>
+                    <span class="nav-text">Sucursales</span>
                     </a>
                 </li>
 

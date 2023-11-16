@@ -1,3 +1,7 @@
-<div>
-    {{-- A good traveler has no fixed plans and is not intent upon arriving. --}}
-</div>
+@extends('layouts.app')
+
+@section('content')
+
+    @livewire('empresa')
+
+@endsection
