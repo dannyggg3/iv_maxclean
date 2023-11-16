@@ -34,6 +34,7 @@ Route::view('/clientes', 'livewire.secciones.clientes')->name('clientes');
 Route::view('/proveedores', 'livewire.secciones.proveedores')->name('proveedores');
 Route::view('/marcas', 'livewire.secciones.marcas')->name('marcas');
 Route::view('/empresa', 'livewire.secciones.empresa')->name('empresa');
+Route::view('/sucursales', 'livewire.secciones.sucursales')->name('sucursales');
 
 Route::view('login','livewire.home');
 
