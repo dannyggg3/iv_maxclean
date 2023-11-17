@@ -237,6 +237,7 @@
                     <ul aria-expanded="false">
                         <li><a href="task.html">Lista de productos</a></li>
                         <li><a href="task-summary.html">Nuevo producto</a></li>
+                        <li><a href="/unidad">Unidad</a></li>
                     </ul>
                 </li>
 
@@ -258,7 +259,7 @@
                     <ul aria-expanded="false">
                         <li><a href="task.html">Lista de ventas</a></li>
                         <li><a href="task-summary.html">Nueva venta</a></li>
-                        <li><a href="/unidad">Unidad</a></li>
+
                     </ul>
                 </li>
 

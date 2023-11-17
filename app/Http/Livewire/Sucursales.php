@@ -14,6 +14,8 @@ class Sucursales extends Component
 
     public $isOpen = false;
 
+    public $paginate = 10;
+
     public function render()
     {
         if(Auth::check()){
@@ -33,9 +35,11 @@ class Sucursales extends Component
                 $query->where('estado', $this->fEstado);
             }
 
+            $sucursales = $query->paginate($this->paginate);
+
 
             return view('livewire.sucursales', [
-                'sucursales' => $query->get()
+                'sucursales' => $sucursales
             ]);
         } else {
             return redirect()->to('/login');

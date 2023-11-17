@@ -16,6 +16,8 @@ class Proveedores extends Component
     // Filtros
     public $ftexto, $fEstado;
 
+    public $paginate = 10;
+
 
 
     public function render()
@@ -38,8 +40,10 @@ class Proveedores extends Component
                 $query->where('estado', $this->fEstado);
             }
 
+            $proveedores = $query->paginate($this->paginate);
+
             return view('livewire.proveedores', [
-                'proveedores' => $query->get(),
+                'proveedores' => $proveedores,
                 'tipoIdentificacion' => $tipoIdentificacion
             ]);
         } else {

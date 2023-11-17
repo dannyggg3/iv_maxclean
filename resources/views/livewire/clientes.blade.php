@@ -56,53 +56,61 @@
                 <!-- Botón para crear nueva categoría -->
                 <button wire:click="create" type="button" class="btn btn-primary">Crear Nuevo Cliente</button>
 
-                <!-- Tabla de categorías -->
-                <table class="table"  >
-                    <!-- ... cabezal de la tabla ... -->
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Docuemnto</th>
-                            <th>Nombre</th>
-                            <th>Ciudad</th>
-                            <th>Email</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
+                <div class="table-responsive">
+                     <!-- Tabla de categorías -->
+                    <table class="table"  >
+                        <!-- ... cabezal de la tabla ... -->
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Docuemnto</th>
+                                <th>Nombre</th>
+                                <th>Ciudad</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
 
-                    <tbody >
-                        @foreach($clientes as $cliente)
-                        <tr>
-                            <!-- ... datos de la categoría ... -->
+                        <tbody >
+                            @foreach($clientes as $cliente)
+                            <tr>
+                                <!-- ... datos de la categoría ... -->
 
-                            <td>{{$cliente->id}}</td>
-                            <td>{{$cliente->documento}}</td>
-                            <td>{{$cliente->nombre}} </td>
-                            <td>{{$cliente->ciudad}} </td>
-                            <td>{{$cliente->email}} </td>
-                            <td>
-                                @if ($cliente->estado == 1)
-                                    <span class="badge badge-success light border-0">ACTIVO</span>
-                                @else
-                                    <span class="badge badge-danger light border-0">INACTIVO</span>
+                                <td>{{$cliente->id}}</td>
+                                <td>{{$cliente->documento}}</td>
+                                <td>{{$cliente->nombre}} </td>
+                                <td>{{$cliente->ciudad}} </td>
+                                <td>{{$cliente->email}} </td>
+                                <td>
+                                    @if ($cliente->estado == 1)
+                                        <span class="badge badge-success light border-0">ACTIVO</span>
+                                    @else
+                                        <span class="badge badge-danger light border-0">INACTIVO</span>
 
-                                @endif
-                            </td>
-                            <td>
+                                    @endif
+                                </td>
+                                <td>
 
-                                {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
-                                <button wire:click="edit({{ $cliente->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
+                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
+                                    <button wire:click="edit({{ $cliente->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
 
-                                @if ($cliente->estado == 1)
-                                    <button wire:click="estado({{ $cliente->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
-                                @else
-                                    <button wire:click="estado({{ $cliente->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
-                                @endif
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                                    @if ($cliente->estado == 1)
+                                        <button wire:click="estado({{ $cliente->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
+                                    @else
+                                        <button wire:click="estado({{ $cliente->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
+                                    @endif
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                       <!-- Paginación -->
+                    <div class="d-flex justify-content-center">
+                        {{ $clientes->links("pagination::bootstrap-4") }}
+                    </div>
+                </div>
+
+
             </div>
         </div>
     </div>

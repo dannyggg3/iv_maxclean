@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Http\Livewire;
+
+
+use Livewire\Component;
+use App\Models\UnidadesModel;
+use Livewire\WithPagination;
+use Illuminate\Support\Facades\Auth;
+
+class Unidades extends Component
+{
+    use WithPagination;
+
+    public $unidadId, $unidad, $estado, $simbolo, $buscar;
+    public $ftexto ,$fEstado;
+
+    public $isOpen = false;
+
+    public $paginate = 10;
+
+    public function render()
+    {
+        if (Auth::check()) {
+
+            $query = UnidadesModel::query();
+
+            if($this->ftexto!=''){
+                $query->where(function ($subquery) {
+                    $subquery->where('unidad', 'like', '%' . $this->ftexto . '%')
+                             ->orWhere('simbolo', 'like', '%' . $this->ftexto . '%'); //$fEstado
+                });
+            }
+
+            if($this->fEstado!=''){
+                $query->where('estado', $this->fEstado);
+            }
+
+            $unidades = $query->paginate($this->paginate);
+
+            return view('livewire.unidades', ['unidades' => $unidades]);
+        } else {
+            return redirect()->to('/login');
+        }
+    }
+
+    public function create()
+    {
+        $this->resetInputFields();
+        $this->openModal();
+    }
+
+    private function resetInputFields()
+    {
+        $this->unidadId = null;
+        $this->unidad = '';
+        $this->estado = 1;
+        $this->simbolo = '';
+    }
+
+    public function openModal()
+    {
+        // $this->emit('table');
+        $this->emit('openModal');
+
+        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
+    }
+
+    public function closeModal()
+    {
+        // $this->emit('table');
+        $this->emit('closeModal');
+
+        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+    }
+
+    public function store()
+    {
+        $this->validate([
+            'unidad' => 'required',
+            'estado' => 'required',
+
+        ]);
+
+        UnidadesModel::updateOrCreate(['id' => $this->unidadId], [
+            'unidad' => $this->unidad,
+            'estado' => $this->estado,
+            'simbolo' => $this->simbolo,
+        ]);
+
+        session()->flash('message',
+            $this->unidadId ? 'Unidad actualizada.' : 'Unidad creada.');
+
+        $this->closeModal();
+        $this->resetInputFields();
+    }
+
+    public function edit($id)
+    {
+        $unidad = UnidadesModel::findOrFail($id);
+        $this->unidadId = $id;
+        $this->unidad = $unidad->unidad;
+        $this->estado = $unidad->estado;
+        $this->simbolo = $unidad->simbolo;
+
+        $this->openModal();
+    }
+
+    public function estado($id)
+    {
+        $unidad = UnidadesModel::findOrFail($id);
+        $unidad->estado = $unidad->estado == 1 ? 0 : 1;
+        $unidad->save();
+
+        session()->flash('message', $unidad->estado == 1 ? 'Unidad activada.' : 'Unidad desactivada.');
+    }
+
+    public function delete($id)
+    {
+        UnidadesModel::find($id)->delete();
+        session()->flash('message', 'Unidad eliminada.');
+    }
+}

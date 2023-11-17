@@ -19,9 +19,9 @@
                         </div>
                         <div class="col-xl-3  col-sm-6 mb-3 mb-xl-0">
                             <select class="form-control default-select dashboard-select-2 h-auto wide" aria-label="Default select example" wire:model="fEstado">
-                                <option selected>Estado</option>
+                                <option value="">Estado</option>
                                 <option value="1">Activo</option>
-                                <option value="2">Inactivo</option>
+                                <option value="0">Inactivo</option>
                             </select>
                         </div>
                         {{-- <div class="col-xl-3 col-sm-6">
@@ -56,53 +56,61 @@
                 <!-- Botón para crear nueva categoría -->
                 <button wire:click="create" type="button" class="btn btn-primary">Crear Nueva Marca</button>
 
-                <!-- Tabla de categorías -->
-                <table class="table"  >
-                    <!-- ... cabezal de la tabla ... -->
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Imagen</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
+                <div class="table-responsive">
+                         <!-- Tabla de categorías -->
+                    <table class="table"  >
+                        <!-- ... cabezal de la tabla ... -->
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Imagen</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
 
-                    <tbody >
-                        @foreach($marcas as $marca)
-                        <tr>
-                            <!-- ... datos de la categoría ... -->
+                        <tbody >
+                            @foreach($marcas as $marca)
+                            <tr>
+                                <!-- ... datos de la categoría ... -->
 
-                            <td>{{$marca->id}}</td>
-                            <td>{{$marca->marca}}</td>
-                            <td> <img src="{{$url.$marca->imagen}}" alt="" class="avatar avatar-md"> </td>
-                            <td>
+                                <td>{{$marca->id}}</td>
+                                <td>{{$marca->marca}}</td>
+                                <td> <img src="{{$url.$marca->imagen}}" alt="" class="avatar avatar-md"> </td>
+                                <td>
 
-                                @if ($marca->estado == 1)
-                                    <span class="badge badge-success light border-0">ACTIVO</span>
-                                @else
-                                    <span class="badge badge-danger light border-0">INACTIVO</span>
+                                    @if ($marca->estado == 1)
+                                        <span class="badge badge-success light border-0">ACTIVO</span>
+                                    @else
+                                        <span class="badge badge-danger light border-0">INACTIVO</span>
 
-                                @endif
+                                    @endif
 
 
-                            </td>
-                            <td>
+                                </td>
+                                <td>
 
-                                {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
-                                <button wire:click="edit({{ $marca->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
+                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
+                                    <button wire:click="edit({{ $marca->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
 
-                                @if ($marca->estado == 1)
-                                    <button wire:click="estado({{ $marca->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
-                                @else
-                                    <button wire:click="estado({{ $marca->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
-                                @endif
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                                    @if ($marca->estado == 1)
+                                        <button wire:click="estado({{ $marca->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
+                                    @else
+                                        <button wire:click="estado({{ $marca->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
+                                    @endif
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                       <!-- Paginación -->
+                    <div class="d-flex justify-content-center">
+                        {{ $marcas->links("pagination::bootstrap-4") }}
+                    </div>
+                </div>
+
+
             </div>
         </div>
     </div>

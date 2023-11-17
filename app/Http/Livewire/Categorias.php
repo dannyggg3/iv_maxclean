@@ -20,7 +20,7 @@ class Categorias extends Component
     //filtros
     public $fCategoria, $fEstado;
 
-
+     public $paginate = 10;
 
     public function mount()
     {
@@ -50,12 +50,13 @@ class Categorias extends Component
                 $query->where('estado', $this->fEstado);
             }
 
+            $categorias = $query->paginate($this->paginate);
 
             // $this->categorias = CategoriaModel::all();
 
 
             return view('livewire.categorias', [
-                'categorias' => $query->get()
+                'categorias' => $categorias
             ]);
 
         }else{

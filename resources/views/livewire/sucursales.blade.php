@@ -56,7 +56,9 @@
                 <!-- Botón para crear nueva categoría -->
                 <button wire:click="create" type="button" class="btn btn-primary">Crear Nueva Sucursal</button>
 
-                <!-- Tabla de categorías -->
+                <div class="table-responsive">
+
+                     <!-- Tabla de categorías -->
                 <table class="table"  >
                     <!-- ... cabezal de la tabla ... -->
                     <thead>
@@ -111,6 +113,13 @@
                         @endforeach
                     </tbody>
                 </table>
+                      <!-- Paginación -->
+                    <div class="d-flex justify-content-center">
+                        {{ $sucursales->links("pagination::bootstrap-4") }}
+                    </div>
+            </div>
+
+
             </div>
         </div>
     </div>

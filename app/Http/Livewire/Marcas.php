@@ -20,6 +20,13 @@ class Marcas extends Component
     public $isOpen = false;
     public $imagenCarga;
     public $url;
+    public $paginate = 10;
+
+
+    public function mount()
+    {
+        $this->rFiltros();
+    }
 
 
     public function render()
@@ -35,7 +42,7 @@ class Marcas extends Component
 
             $query = MarcaModel::query();
 
-            if ($this->fMarca) {
+            if ($this->fMarca ) {
                 $query->where('marca', 'like', '%' . $this->fMarca . '%');
             }
 
@@ -46,9 +53,10 @@ class Marcas extends Component
 
             // $this->categorias = MarcaModel::all();
 
+            $marcas = $query->paginate($this->paginate);
 
             return view('livewire.marcas', [
-                'marcas' => $query->get()
+                'marcas' => $marcas
             ]);
 
         }else{

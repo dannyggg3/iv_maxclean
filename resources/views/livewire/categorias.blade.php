@@ -56,53 +56,64 @@
                     <!-- Botón para crear nueva categoría -->
                     <button wire:click="create" type="button" class="btn btn-primary">Crear Nueva Categoría</button>
 
-                    <!-- Tabla de categorías -->
-                    <table class="table"  >
-                        <!-- ... cabezal de la tabla ... -->
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nombre</th>
-                                <th>Imagen</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
+                    <div class="table-responsive">
+                        <!-- Tabla de categorías -->
+                        <table class="table"  >
+                            <!-- ... cabezal de la tabla ... -->
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Imagen</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
 
-                        <tbody >
-                            @foreach($categorias as $categoria)
-                            <tr>
-                                <!-- ... datos de la categoría ... -->
+                            <tbody >
+                                @foreach($categorias as $categoria)
+                                <tr>
+                                    <!-- ... datos de la categoría ... -->
 
-                                <td>{{$categoria->id}}</td>
-                                <td>{{$categoria->categoria}}</td>
-                                <td> <img src="{{$url.$categoria->imagen}}" alt="" class="avatar avatar-md"> </td>
-                                <td>
+                                    <td>{{$categoria->id}}</td>
+                                    <td>{{$categoria->categoria}}</td>
+                                    <td> <img src="{{$url.$categoria->imagen}}" alt="" class="avatar avatar-md"> </td>
+                                    <td>
 
-                                    @if ($categoria->estado == 1)
-                                        <span class="badge badge-success light border-0">ACTIVO</span>
-                                    @else
-                                        <span class="badge badge-danger light border-0">INACTIVO</span>
+                                        @if ($categoria->estado == 1)
+                                            <span class="badge badge-success light border-0">ACTIVO</span>
+                                        @else
+                                            <span class="badge badge-danger light border-0">INACTIVO</span>
 
-                                    @endif
+                                        @endif
 
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
-                                    <button wire:click="edit({{ $categoria->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
+                                        {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
+                                        <button wire:click="edit({{ $categoria->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
 
-                                    @if ($categoria->estado == 1)
-                                        <button wire:click="estado({{ $categoria->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
-                                    @else
-                                        <button wire:click="estado({{ $categoria->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
-                                    @endif
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                                        @if ($categoria->estado == 1)
+                                            <button wire:click="estado({{ $categoria->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
+                                        @else
+                                            <button wire:click="estado({{ $categoria->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
+                                        @endif
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                            <!-- Paginación -->
+                        <div class="d-flex justify-content-center">
+                            {{ $categorias->links("pagination::bootstrap-4") }}
+                        </div>
+                    </div>
+
+
+
+
+
                 </div>
             </div>
         </div>

@@ -18,6 +18,8 @@ class Clientes extends Component
 
     public $isOpen = false;
 
+    public $paginate = 10;
+
 
     public function render()
     {
@@ -46,9 +48,10 @@ class Clientes extends Component
             }
 
 
+            $clientes = $query->paginate($this->paginate);
 
             return view('livewire.clientes', [
-                'clientes' => $query->get(),
+                'clientes' =>  $clientes,
                 'tipoIdentificacion' => $tipoIdentificacion
             ]);
 
