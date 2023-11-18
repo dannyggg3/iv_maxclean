@@ -6,6 +6,14 @@ use Livewire\Component;
 use App\Models\ProductosModel;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
+use App\Models\CategoriaModel;
+use App\Models\MarcaModel;
+use App\Models\TipoProductoModel;
+use App\Models\UnidadesModel;
+
+
+
+
 
 class NuevoProducto extends Component
 {
@@ -36,7 +44,24 @@ class NuevoProducto extends Component
     //filtros
     public $fBusqueda, $fEstado;
 
-     public $paginate = 10;
+    public $paginate = 10;
+
+    //LLAVES
+    public $categorias, $marcas, $tipoProductos, $unidades;
+
+    public function mount()
+    {
+
+        //valida si existe una variable en la url
+        if(isset($_GET['productoId'])){
+            $this->productoId = $_GET['productoId'];
+            $this->cargarProducto($this->productoId);
+        }
+
+        $this->cargarDatos();
+
+    }
+
 
 
 
@@ -102,10 +127,12 @@ class NuevoProducto extends Component
     public function store()
     {
 
+
+
         if($this->productoId == ''){
             $this->validate([
                 'nombre' => 'required|min:3|max:200',
-                'codigo' => 'required|min:3|max:40',
+                'codigo' => 'required|min:3|max:40|unique:productos,codigo',
                 'costo' => 'required|numeric',
                 'precio' => 'required|numeric',
                 'detalle' => 'required|min:3|max:200',
@@ -121,9 +148,9 @@ class NuevoProducto extends Component
         }else{
             $this->validate([
                 'nombre' => 'required',
-                'codigo' => 'required',
-                'costo' => 'required',
-                'precio' => 'required',
+                'codigo' => 'required|min:3|max:40|unique:productos,codigo',
+                'costo' => 'required|numeric',
+                'precio' => 'required|numeric',
                 'cantidad_alerta' => 'required',
                 'ubicacion' => 'required',
                 'detalle' => 'required',
@@ -165,8 +192,44 @@ class NuevoProducto extends Component
 
 
         session()->flash('message',
-            $this->categoriaId ? 'Producto actualizado' : 'Producto creada.');
+            $this->productoId ? 'Producto actualizado' : 'Producto creada.');
         $this->resetInputFields();
     }
 
+    public function cargarDatos(){
+        $this->categorias = CategoriaModel::where('estado', 1)->get();
+        $this->marcas = MarcaModel::where('estado', 1)->get();
+        $this->tipoProductos = TipoProductoModel::all();
+        $this->unidades = UnidadesModel::where('estado', 1)->get();
+    }
+
+    public function cargarProducto($id){
+
+        $producto = ProductosModel::find($id);
+
+        if(!$producto){
+            session()->flash('message','Producto no encontrado.');
+        }else{
+            $this->productoId = $producto->id;
+            $this->categorias_id = $producto->categorias_id;
+            $this->marcas_id = $producto->marcas_id;
+            $this->nombre = $producto->nombre;
+            $this->codigo = $producto->codigo;
+            $this->costo = $producto->costo;
+            $this->precio = $producto->precio;
+            $this->cantidad_alerta = $producto->cantidad_alerta;
+            $this->ubicacion = $producto->ubicacion;
+            $this->imagen = $producto->imagen;
+            $this->detalle = $producto->detalle;
+            $this->lote_fecha = $producto->lote_fecha;
+            $this->estado = $producto->estado;
+            $this->tipo_producto_id = $producto->tipo_producto_id;
+            $this->unidades_id = $producto->unidades_id;
+            $this->iva_incluido = $producto->iva_incluido;
+        }
+    }
+
+    public function generarCodigo(){
+        $this->codigo = uniqid();
+    }
 }
