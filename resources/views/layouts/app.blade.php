@@ -234,9 +234,13 @@
                     </div>
                     <span class="nav-text">Productos</span>
                     </a>
+
+
+
+
                     <ul aria-expanded="false">
-                        <li><a href="task.html">Lista de productos</a></li>
-                        <li><a href="task-summary.html">Nuevo producto</a></li>
+                        <li><a href="/lista-producto">Lista de productos</a></li>
+                        <li><a href="/nuevo-producto">Nuevo producto</a></li>
                         <li><a href="/unidad">Unidad</a></li>
                     </ul>
                 </li>
