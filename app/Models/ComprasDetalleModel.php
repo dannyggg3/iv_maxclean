@@ -16,10 +16,11 @@ class ComprasDetalleModel extends Model
         'descuento',
         'iva',
         'lote',
-        'fecha',
         'cantidad',
         'compras_id',
-        'productos_id'
+        'productos_id',
+        'total',
+        'tiene_iva',
     ];
 
     // Desactivar los timestamps si no se usan en la tabla

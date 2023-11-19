@@ -11,12 +11,15 @@ use App\Models\ProductosModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use stdClass;
+use Livewire\WithFileUploads;
 
 class NuevaCompra extends Component
 {
+    use WithFileUploads;
 
     public  $referencia,
             $fecha ,
+            $nota,
             $estados_cv_id,
             $proveedores_id,
             $total,
@@ -24,8 +27,8 @@ class NuevaCompra extends Component
             $documento,
             $pagada,
             $recibida,
-            $num_compra,
             $documento_adjunto,
+            $documento_cargado,
             $sucursales_id;
 
     public $detalleCompra = [];
@@ -54,8 +57,6 @@ class NuevaCompra extends Component
     {
 
         if(strlen($value) > 2){ // Considerar la búsqueda cuando hay más de 2 caracteres.
-
-
             //si existe el caracter "-" separar la busqueda
             if(strpos($value, '-') !== false){
                 $codigo = explode('-', $value);
@@ -233,6 +234,7 @@ class NuevaCompra extends Component
 
         $this->search = '';
         $this->closeModal();
+        $this->calcularTotales();
 
     }
 
@@ -322,5 +324,130 @@ class NuevaCompra extends Component
             }
     }
 
+    public function guardar(){
+
+
+        if(count($this->detalleCompra) == 0){
+            session()->flash('message','Debe agregar al menos un producto');
+            return;
+        }
+
+        //validate
+        $this->validate([
+            'fecha' => 'required',
+            'estados_cv_id' => 'required',
+            'proveedores_id' => 'required',
+            'documento' => 'required',
+            'pagada' => 'required',
+            'recibida' => 'required',
+            'sucursales_id' => 'required',
+        ]);
+
+
+
+        if($this->documento_cargado){
+            $this->documento_cargado->store('compras', 'public');
+            $this->documento_adjunto = $this->documento_cargado->hashName();
+        }else{
+            $this->documento_adjunto = '';
+        }
+
+        //guardar
+
+        //agregar hora a la fecha
+        $this->fecha = $this->fecha.' '.date('H:i:s');
+
+
+        $compra = ComprasModel::create([
+            'referencia' => $this->referencia? $this->referencia : '',
+            'fecha' => $this->fecha,
+            'estados_cv_id' => $this->estados_cv_id,
+            'proveedores_id' => $this->proveedores_id,
+            'total' => $this->totalCompra,
+            'iva' => $this->totalIva,
+            'documento' => $this->documento,
+            'pagada' => $this->pagada,
+            'recibida' => $this->recibida,
+            'descuento' => $this->totalDescuento? $this->totalDescuento : 0,
+            'documento_adjunto' => $this->documento_adjunto? $this->documento_adjunto : '',
+            'sucursales_id' => $this->sucursales_id,
+            'nota' => $this->nota? $this->nota : '',
+        ]);
+
+        foreach ($this->detalleCompra as $key => $value) {
+            $detalle = ComprasDetalleModel::create([
+                'costo' => $value['costo'],
+                'descuento' => $value['descuento'],
+                'iva' => $value['iva'],
+                'lote' => $value['lote'],
+                'cantidad' => $value['cantidad'],
+                'compras_id' => $compra->id,
+                'productos_id' => $value['productos_id'],
+                'total' => $value['total'],
+                'tiene_iva' => $value['tiene_iva']
+            ]);
+        }
+
+        //actualizar numero de compra
+        $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+        $sucrsal->compra = $sucrsal->compra + 1;
+        $sucrsal->save();
+
+        session()->flash('message','Compra guardada correctamente');
+
+        $this->limpiarTodo();
+
+    }
+
+    //update sucrusal_id
+    public function updatedSucursalesId($value)
+    {
+        $this->sucursales_id = $value;
+
+        $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+
+        //agregar 0 a la izquierda
+        $sucrsal->compra = str_pad($sucrsal->compra, 9, "0", STR_PAD_LEFT);
+
+        $this->documento = $sucrsal->establecimiento.'-'.$sucrsal->punto_emision.'-'.$sucrsal->compra;
+
+    }
+
+    //limpiar todo
+    public function limpiarTodo(){
+
+        $this->referencia = '';
+        $this->fecha = date('Y-m-d');
+        $this->nota = '';
+        $this->estados_cv_id = '';
+        $this->proveedores_id = '';
+        $this->total = 0;
+        $this->iva = 0;
+        $this->documento = '';
+        $this->pagada = '';
+        $this->recibida = '';
+        $this->documento_adjunto = '';
+        $this->documento_cargado = '';
+        $this->sucursales_id = '';
+        $this->detalleCompra = [];
+        $this->productDetalle = new ProductosModel();
+        $this->productDetalle->catidad=1;
+        $this->productDetalle->costo=0;
+        $this->productDetalle->precio=0;
+        $this->productDetalle->nombre='';
+        $this->search = '';
+        $this->results = [];
+        $this->nombreAgrega = '';
+        $this->cantidadAgrega = 1;
+        $this->decuentoAgrega = 0;
+        $this->costoAgrega = 0;
+        $this->tieneIvaAgrega = 0;
+        $this->totalCompra = 0;
+        $this->totalIva = 0;
+        $this->totalDescuento = 0;
+        $this->totalItems = 0;
+        $this->totalCantidad = 0;
+        $this->editarDetalleActive = false;
+    }
 
 }

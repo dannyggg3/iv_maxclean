@@ -21,9 +21,10 @@ class ComprasModel extends Model
         'documento',
         'pagada',
         'recibida',
-        'num_compra',
+        'decuento',
         'documento_adjunto',
         'sucursales_id',
+        'nota'
     ];
 
     // Las fechas que serán tratadas como instancias de Carbon por Eloquent
