@@ -38,6 +38,8 @@ Route::view('/sucursales', 'livewire.secciones.sucursales')->name('sucursales');
 Route::view('/unidad', 'livewire.secciones.unidades')->name('unidades');
 Route::view('/nuevo-producto', 'livewire.secciones.nuevo-producto')->name('nuevo-producto');
 Route::view('/lista-producto', 'livewire.secciones.lista-producto')->name('lista-producto');
+Route::view('/nueva-compra', 'livewire.secciones.nueva-compra')->name('nueva-compra');
+Route::view('/lista-compras', 'livewire.secciones.lista-compras')->name('lista-compras');
 
 Route::view('login','livewire.home');
 

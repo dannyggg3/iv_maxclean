@@ -23,10 +23,23 @@
 	<link href="tema/xhtml/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
    <link href="tema/xhtml/css/style.css" rel="stylesheet">
 
+   <link rel="stylesheet" href="tema/xhtml/vendor/select2/css/select2.min.css">
+
+
+
    @livewireStyles
 
 </head>
 <body>
+
+    <style>
+
+        .select2-selection  {
+            padding: 5px !important;
+            height: 40px !important;
+        }
+
+    </style>
 
 
 
@@ -279,8 +292,8 @@
                     <span class="nav-text">Compras</span>
                     </a>
                     <ul aria-expanded="false">
-                        <li><a href="task.html">Lista de compras</a></li>
-                        <li><a href="task-summary.html">Nueva compra</a></li>
+                        <li><a href="/lista-compras">Lista de compras</a></li>
+                        <li><a href="/nueva-compra">Nueva compra</a></li>
                     </ul>
                 </li>
 
@@ -434,11 +447,13 @@
  <script src="tema/xhtml/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 
 
+ <script src="tema/xhtml/vendor/select2/js/select2.full.min.js"></script>
+ <script src="tema/xhtml/js/plugins-init/select2-init.js"></script>
 
 
 
 
- <script src="tema/xhtml/js/custom.js"></script>
+<script src="tema/xhtml/js/custom.js"></script>
 <script src="tema/xhtml/js/deznav-init.js"></script>
 <script src="tema/xhtml/js/demo.js"></script>
 <script src="tema/xhtml/js/styleSwitcher.js"></script>
