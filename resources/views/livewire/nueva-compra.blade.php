@@ -12,12 +12,16 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="row">
-
-
+                                    @if(session()->has('message'))
+                                        <div class="alert alert-success">
+                                            {{ session('message') }}
+                                        </div>
+                                    @endif
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Documento</label>
                                             <input type="text" name="documento" class="form-control date" readonly placeholder="">
+                                            @error('documento') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
 
@@ -25,78 +29,80 @@
                                         <div class="form-group">
                                             <label>Fecha</label>
                                             <input type="date" name="fecha" class="form-control date" placeholder="Choose date">
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
 
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
-
                                             <label>Almacén *</label>
                                             <select  class="form-control single-select" name="warehouse_id" required="" data-live-search="true">
-                                                <option value="">Seleccionar almacén</option>
-                                                <option value="1">Almacén principal</option>
-                                                <option value="2">Almacén de prueba</option>
+                                                <option value="">Selecciona un almacén</option>
+                                                @foreach ($sucursales as $sucursal )
+                                                    <option value="{{$sucursal->id}}">{{$sucursal->local}}</option>
+                                                @endforeach
                                             </select>
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
 
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
-
                                             <label>Proveedor *</label>
                                             <select  class="form-control single-select" name="warehouse_id" required="" data-live-search="true">
-                                                <option value="">Seleccionar almacén</option>
-                                                <option value="1">Almacén principal</option>
-                                                <option value="2">Almacén de prueba</option>
+                                                <option value="">Selecciona un proveedor</option>
+                                                @foreach ($proveedores as $proveedor )
+                                                    <option value="{{$proveedor->id}}">{{$proveedor->documento}} - {{$proveedor->nombre}}</option>
+                                                @endforeach
                                             </select>
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
 
                                     <div class="col-md-4 mt-3">
-                                        <div class="form-group">
+                                        <div class="form-group"></div>
                                             <label>Recibida *</label>
                                             <select  class="form-control single-select" name="warehouse_id" required="" data-live-search="true">
-                                                <option value="">Seleccionar almacén</option>
+                                                <option value="">Selecciona una opción</option>
                                                 <option value="1">Si</option>
                                                 <option value="0">No</option>
                                             </select>
-                                        </div>
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                     </div>
-
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Pagada *</label>
                                             <select  class="form-control single-select" name="warehouse_id" required="" data-live-search="true">
-                                                <option value="">Seleccionar almacén</option>
+                                                <option value="">Selecciona una opción</option>
                                                 <option value="1">Si</option>
                                                 <option value="0">No</option>
                                             </select>
+                                            {{-- @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror --}}
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4 mt-4">
+                                    <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Estado *</label>
                                             <select  class="form-control single-select" name="warehouse_id" required="" data-live-search="true">
-                                                <option value="">Seleccionar almacén</option>
-                                                <option value="1">Si</option>
-                                                <option value="0">No</option>
+                                                <option value="">Seleccionaun estado</option>
+                                                @foreach ($estadosCV as $estadoCv)
+                                                    <option value="{{$estadoCv->id}}">{{$estadoCv->estado}}</option>
+                                                @endforeach
                                             </select>
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
 
-
-
-
-
-
-
-                                    <div class="col-md-4 mt-4">
+                                    <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Documento adjunto</label> <i class="dripicons-question" data-toggle="tooltip" title="" data-original-title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i>
                                             <input type="file" name="document" class="form-control">
-                                                                                    </div>
+                                            @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
+                                            </div>
                                     </div>
+
+                                </div>
 
 
 
@@ -104,7 +110,12 @@
                                         <label>Seleccionar producto</label>
                                         <div class="search-box input-group">
                                             <button class="btn btn-secondary"><i class="fa fa-barcode"></i></button>
-                                            <input type="text" name="product_code_name" id="lims_productcodeSearch" placeholder="Please type product code and select..." class="form-control ui-autocomplete-input" autocomplete="off">
+                                            <input type="text" list="list-timezone" id="input-datalist"  wire:model="search"  name="product_code_name" id="lims_productcodeSearch" placeholder="Please type product code and select..." class="form-control ui-autocomplete-input" autocomplete="off">
+                                            <datalist id="list-timezone">
+                                                @foreach ($results as $producto)
+                                                    <option data-value="{{$producto->codigo}}" value="{{$producto->codigo}} - {{$producto->nombre}}"></option>
+                                                @endforeach
+                                            </datalist>
                                         </div>
                                     </div>
                                 </div>
@@ -119,27 +130,49 @@
                                                         <th>Codigo</th>
                                                         <th>Cantidad</th>
                                                         <th class="recieved-product-qty d-none">Recibido</th>
-                                                        <th>Lote N º</th>
-                                                        <th>Fecha de vencimiento</th>
-                                                        <th>Costo unitario neto</th>
+                                                        {{-- <th>Lote N º</th>
+                                                        <th>Fecha V.</th> --}}
+                                                        <th>Costo unitario</th>
                                                         <th>Descuento</th>
-                                                        <th>Impuesto</th>
-                                                        <th>Total parcial</th>
+                                                        <th>Iva</th>
+                                                        <th>Total</th>
                                                         <th><i class="dripicons-trash"></i></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
+
+                                                    @foreach ($detalleCompra as  $detalleCompra)
+                                                    <tr>
+                                                        <td> <a wire:click="editarDetalle('{{$detalleCompra['codigo']}}')">{{$detalleCompra['nombre']}}</a> </td>
+                                                        <td>{{$detalleCompra['codigo']}}</td>
+                                                        <td><input type="number" min="1"  wire:change="editCantidad($event.target.value,'{{$detalleCompra['codigo']}}')" class="form-control qty" name="qty[]" value="{{$detalleCompra['cantidad']}}" step="any" required=""></td>
+                                                        <td class="recieved-product-qty d-none"><input type="number" class="form-control recieved" name="recieved[]" value="{{$detalleCompra['cantidad']}}" step="any"></td>
+                                                        {{-- <td><input type="number" wire:change="edit($event.target.value)" class="form-control batch-no" name="batch_no[]" required="" value="{{$detalleCompra['lote']}}"></td>
+                                                        <td><input type="number" wire:change="edit($event.target.value)" class="form-control expired-date" name="expired_date[]" required="" value="{{$detalleCompra['fecha']}}"></td> --}}
+                                                        <td class="net_unit_cost">{{$detalleCompra['costo']}}</td>
+                                                        <td class="discount">{{$detalleCompra['descuento']}}</td>
+                                                        <td class="tax">{{$detalleCompra['iva']}}</td>
+                                                        <td class="sub-total">{{ number_format($detalleCompra['total'],2, '.', '') }}</td>
+                                                        <td><button type="button" wire:click="deleteDetalle('{{$detalleCompra['codigo']}}')" class="ibtnDel btn btn-md btn-danger">Borrar</button></td>
+                                                    </tr>
+
+                                                @endforeach
+
+                                                    {{-- <tr><td>CATAFLAN DD * 12 GRAGEAS<button type="button" class="edit-product btn btn-link" data-toggle="modal" data-target="#editModal"> <i class="dripicons-document-edit"></i></button></td><td>7861006112479</td><td><input type="number" class="form-control qty" name="qty[]" value="1" step="any" required=""></td><td class="recieved-product-qty d-none"><input type="number" class="form-control recieved" name="recieved[]" value="1" step="any"></td><td><input type="text" class="form-control batch-no" name="batch_no[]" required=""></td><td><input type="text" class="form-control expired-date" name="expired_date[]" required=""></td><td class="net_unit_cost">6.19</td><td class="discount">0.00</td><td class="tax">0.00</td><td class="sub-total">6.19</td><td><button type="button" class="ibtnDel btn btn-md btn-danger">Borrar</button></td><input type="hidden" class="product-code" name="product_code[]" value="7861006112479"><input type="hidden" class="product-id" name="product_id[]" value="826"><input type="hidden" class="purchase-unit" name="purchase_unit[]" value="CAJA * 12"><input type="hidden" class="net_unit_cost" name="net_unit_cost[]" value="6.19"><input type="hidden" class="discount-value" name="discount[]" value="0.00"><input type="hidden" class="tax-rate" name="tax_rate[]" value="0.00"><input type="hidden" class="tax-value" name="tax[]" value="0.00"><input type="hidden" class="subtotal-value" name="subtotal[]" value="6.19"><input type="hidden" class="imei-number" name="imei_number[]" value=""></tr> --}}
                                                 </tbody>
+
+
+
                                                 <tfoot class="tfoot active">
                                                     <tr><th colspan="2">Total</th>
-                                                    <th id="total-qty">0</th>
+                                                    <th id="total-qty">{{number_format($totalCantidad,2,'.','')}}</th>
                                                     <th class="recieved-product-qty d-none"></th>
+                                                    {{-- <th></th>
+                                                    <th></th> --}}
                                                     <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th id="total-discount">0.00</th>
-                                                    <th id="total-tax">0.00</th>
-                                                    <th id="total">0.00</th>
+                                                    <th id="total-discount">{{number_format($totalDescuento,2,'.','')}}</th>
+                                                    <th id="total-tax">{{number_format($totalIva,2,'.','')}}</th>
+                                                    <th id="total">{{number_format($totalCompra,2,'.','')}}</th>
                                                     <th><i class="dripicons-trash"></i></th>
                                                 </tr></tfoot>
                                             </table>
@@ -228,7 +261,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid">
+    <div class="container-fluid" wire:ignore.self>
         <table class="table table-bordered table-condensed totals">
             <tbody><tr><td><strong>Artículos</strong>
                 <span class="pull-right" id="item">0(0)</span>
@@ -250,46 +283,69 @@
             </td>
         </tr></tbody></table>
     </div>
-    <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal fade text-left">
+
+    <div id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal modal-lg fade text-left" wire:ignore.self>
         <div role="document" class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 id="modal-header" class="modal-title"></h5>
-                    <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
+                    <h5 id="modal-header" class="modal-title"> {{$nombreAgrega}} </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form>
+                        @if(session()->has('messageError'))
+                            <div class="alert alert-danger">
+                                {{ session('messageError') }}
+                            </div>
+                        @endif
                         <div class="row modal-element">
-                            <div class="col-md-4 form-group">
+                            <div class="col-md-4 mt-3 form-group">
                                 <label>Cantidad</label>
-                                <input type="number" name="edit_qty" class="form-control" step="any">
+                                <input type="number" name="edit_qty" class="form-control" step="any"wire:model="cantidadAgrega">
                             </div>
-                            <div class="col-md-4 form-group">
+
+                            <div class="col-md-4 mt-3 form-group">
                                 <label>Descuento por unidad</label>
-                                <input type="number" name="edit_discount" class="form-control" step="any">
+                                <input type="number" step="0.01" name="edit_discount" class="form-control" step="any"wire:model="decuentoAgrega">
                             </div>
-                            <div class="col-md-4 form-group">
+
+                            <div class="col-md-4 mt-3 form-group">
                                 <label>Costo unitario</label>
-                                <input type="number" name="edit_unit_cost" class="form-control" step="any">
+                                <input type="number" step="0.01" name="edit_unit_cost" class="form-control" step="any"wire:model="costoAgrega">
                             </div>
-                                                        <div class="col-md-4 form-group">
-                                <label>Tasa de impuesto</label>
-                                <div class="btn-group bootstrap-select form-control"><button type="button" class="btn dropdown-toggle btn-link" data-toggle="dropdown" role="button" title="No Tax"><span class="filter-option pull-left">No Tax</span>&nbsp;<span class="bs-caret"><span class="caret"></span></span></button><div class="dropdown-menu open" role="combobox"><div class="dropdown-menu inner" role="listbox" aria-expanded="false"><a tabindex="0" class="dropdown-item selected" data-original-index="0"><span class="dropdown-item-inner " data-tokens="null" role="option" tabindex="0" aria-disabled="false" aria-selected="true"><span class="text">No Tax</span><span class="fa fa-check check-mark"></span></span></a><a tabindex="0" class="dropdown-item" data-original-index="1"><span class="dropdown-item-inner " data-tokens="null" role="option" tabindex="0" aria-disabled="false" aria-selected="false"><span class="text">0%</span><span class="fa fa-check check-mark"></span></span></a><a tabindex="0" class="dropdown-item" data-original-index="2"><span class="dropdown-item-inner " data-tokens="null" role="option" tabindex="0" aria-disabled="false" aria-selected="false"><span class="text">12%</span><span class="fa fa-check check-mark"></span></span></a></div></div><select name="edit_tax_rate" class="form-control selectpicker" tabindex="-98">
-                                                                        <option value="0">No Tax</option>
-                                                                        <option value="1">0%</option>
-                                                                        <option value="2">12%</option>
-                                                                    </select></div>
+
+                            <div class="col-md-4 mt-3 form-group">
+                                <label>Tiene iva</label>
+                                <select name="edit_tax" class="form-control" wire:model="tieneIvaAgrega">
+                                    <option value="0" >No</option>
+                                    <option value="1" >Si</option>
+                                </select>
                             </div>
-                            <div class="col-md-4 form-group">
-                                <label>Unidad de producto</label>
-                                <div class="btn-group bootstrap-select form-control"><button type="button" class="btn dropdown-toggle bs-placeholder btn-link" data-toggle="dropdown" role="button" title="Nothing selected"><span class="filter-option pull-left">Nothing selected</span>&nbsp;<span class="bs-caret"><span class="caret"></span></span></button><div class="dropdown-menu open" role="combobox"><div class="dropdown-menu inner" role="listbox" aria-expanded="false"></div></div><select name="edit_unit" class="form-control selectpicker" tabindex="-98">
-                                </select></div>
-                            </div>
+
+
                         </div>
-                        <button type="button" name="update_btn" class="btn btn-primary">Actualizar</button>
+                        <button type="button" wire:click="agregarDetalle" name="update_btn" class="btn btn-primary mt-4">Agregar</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<script>
+     window.addEventListener('DOMContentLoaded', () => {
+            window.livewire.on('openModal', () => {
+                new bootstrap.Modal(document.getElementById('editModal')).show();
+            });
+
+            window.livewire.on('closeModal', () => {
+                bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+            });
+        });
+</script>
+
+
+
+
+
+

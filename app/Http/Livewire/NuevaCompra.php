@@ -2,12 +2,325 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\EstadosCVModel;
+use App\Models\ProveedorModel;
+use App\Models\SucursalesModel;
+use App\Models\ComprasModel;
+use App\Models\ComprasDetalleModel;
+use App\Models\ProductosModel;
 use Livewire\Component;
+use Illuminate\Support\Facades\Auth;
+use stdClass;
 
 class NuevaCompra extends Component
 {
+
+    public  $referencia,
+            $fecha ,
+            $estados_cv_id,
+            $proveedores_id,
+            $total,
+            $iva,
+            $documento,
+            $pagada,
+            $recibida,
+            $num_compra,
+            $documento_adjunto,
+            $sucursales_id;
+
+    public $detalleCompra = [];
+
+    //relaciones
+    public  $estadosCV, $proveedores, $sucursales;
+
+    //producto encontrado
+    public $productDetalle;
+
+    public $search = '';
+    public $results = [];
+
+    //modal agergar
+   public $nombreAgrega,  $cantidadAgrega, $decuentoAgrega, $costoAgrega, $tieneIvaAgrega;
+
+   //totales
+    public $totalCompra = 0, $totalIva = 0, $totalDescuento = 0, $totalItems=0, $totalCantidad=0;
+
+    //editar detalle
+    public $editarDetalleActive = false;
+
+
+
+    public function updatedSearch($value)
+    {
+
+        if(strlen($value) > 2){ // Considerar la búsqueda cuando hay más de 2 caracteres.
+
+
+            //si existe el caracter "-" separar la busqueda
+            if(strpos($value, '-') !== false){
+                $codigo = explode('-', $value);
+                $this->search = $codigo[0];
+                //limpiar espacios
+                $this->search = trim($this->search);
+            }
+
+            //buscar en la base de datos que no esten en la tabla detalle
+            $this->results = ProductosModel::where('nombre', 'like', '%' . $this->search . '%')
+                                ->orWhere('codigo', 'like', '%' . $this->search . '%')
+                                ->take(5) // Limitar los resultados a 5
+                                ->get();
+
+            //si solo hay un resultado
+            if(count($this->results) == 1){
+                $this->productDetalle = $this->results[0];
+                $this->nombreAgrega = $this->productDetalle->nombre;
+                $this->cantidadAgrega = 1;
+                $this->decuentoAgrega = 0;
+                $this->costoAgrega = $this->productDetalle->costo;
+                $this->tieneIvaAgrega = $this->productDetalle->tiene_iva;
+
+                $ban=false;
+
+                //buscar si existe en el detalle
+                foreach ($this->detalleCompra as $key => $value) {
+                    if($value['codigo'] == $this->productDetalle->codigo){
+                        $ban=true;
+                        $this->editCantidad($value['cantidad']+1, $this->productDetalle->codigo);
+                        $this->search = '';
+                    }
+                }
+
+                if($ban == false){
+                    $this->editarDetalleActive = false;
+                    $this->openModal();
+                }
+            }
+        } else {
+            $this->results = [];
+        }
+    }
+
+
+    public function  mount(){
+
+        $this->productDetalle = new ProductosModel();
+        $this->productDetalle->catidad=1;
+        $this->productDetalle->costo=0;
+        $this->productDetalle->precio=0;
+        $this->productDetalle->nombre='';
+
+        $this->fecha = date('Y-m-d');
+
+        $this->estadosCV = EstadosCVModel::where('tipo', 'COMPRA')->get();
+        $this->proveedores = ProveedorModel::where('estado', 1)->get();
+        $this->sucursales = SucursalesModel::where('estado', 1)->get();
+    }
+
+    public function openModal()
+    {
+        // $this->emit('table');
+        $this->emit('openModal');
+
+
+    }
+
+    public function closeModal()
+    {
+        // $this->emit('table');
+        $this->emit('closeModal');
+
+
+    }
+
     public function render()
     {
-        return view('livewire.nueva-compra');
+          //varifica si esta logueado
+          if(Auth::check()){
+              //optiene el usuario logueado
+              $user = Auth::user();
+
+              return view('livewire.nueva-compra');
+
+          }else{
+              return redirect()->to('/login');
+          }
+
     }
+
+
+
+    public function agregarDetalle(){
+        //iva
+        $iva = 0;
+        $total=0;
+
+
+        if($this->productDetalle->id == null){
+            session()->flash('messageError','Debe seleccionar un producto');
+            return;
+        }
+
+        if($this->cantidadAgrega <= 0){
+            session()->flash('messageError','La cantidad debe ser mayor a 0');
+            return;
+        }
+
+        if($this->costoAgrega < 0){
+            session()->flash('messageError','El costo debe ser mayor o igual a 0');
+            return;
+        }
+
+        $base= number_format($this->costoAgrega * $this->cantidadAgrega, 2, '.', '');
+
+         //descuento
+         $descuento = number_format( $this->decuentoAgrega * $this->cantidadAgrega, 2, '.', '');
+
+         if($descuento > $base){
+
+            session()->flash('messageError','El descuento no puede ser mayor al costo');
+            return;
+
+         }
+
+        //descuento
+        $base = $base - $descuento;
+
+
+        if($this->tieneIvaAgrega == 1){
+            $iva = number_format($base * 0.12, 2, '.', '');
+        }
+
+
+
+        //total
+        $total = ($base) + $iva;
+        $detalle=array(
+            'nombre' => $this->nombreAgrega,
+            'codigo' => $this->productDetalle->codigo,
+            'costo' => $this->costoAgrega,
+            'descuento' => $descuento,
+            'iva' => $iva,
+            'lote' => '',
+            'fecha' => '',
+            'cantidad' => $this->cantidadAgrega,
+            'compras_id' => 0,
+            'productos_id' => $this->productDetalle->id,
+            'total' => $total,
+            'tiene_iva' => $this->tieneIvaAgrega
+        );
+
+        if($this->editarDetalleActive == true){
+
+            foreach ($this->detalleCompra as $key => $value) {
+
+                if($value['codigo'] == $this->productDetalle->codigo){
+                    //reemplazar de un objeto
+                    $this->detalleCompra[$key]['nombre'] = $this->nombreAgrega;
+                    $this->detalleCompra[$key]['costo'] = $this->costoAgrega;
+                    $this->detalleCompra[$key]['cantidad'] = $this->cantidadAgrega;
+                    $this->detalleCompra[$key]['tiene_iva'] = $this->tieneIvaAgrega;
+                    $this->detalleCompra[$key]['total'] = $total;
+                    $this->detalleCompra[$key]['descuento'] = $descuento;
+                    $this->detalleCompra[$key]['iva'] = $iva;
+                }
+            }
+            $this->editarDetalleActive = false;
+        }else{
+            //agregar al array
+            $this->detalleCompra[] = $detalle;
+        }
+
+
+        $this->search = '';
+        $this->closeModal();
+
+    }
+
+    public function editCantidad( $cantidad,$codigo){
+
+
+        if($cantidad <= 0){
+            $cantidad = 1;
+        }
+
+            foreach ($this->detalleCompra as $key => $value) {
+                if($value['codigo'] == $codigo){
+                    //reemplazar de un objeto
+                    $this->detalleCompra[$key]['cantidad'] = $cantidad;
+                    //iva
+                    $iva = 0;
+                    $total=0;
+
+                    $base= number_format($this->detalleCompra[$key]['costo'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+
+                    //descuento
+                    $descuento = number_format( $this->detalleCompra[$key]['descuento'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+
+                    if($descuento > $base){
+                        session()->flash('messageError','El descuento no puede ser mayor al costo');
+                        return;
+                    }
+
+                    //descuento
+                    $base = $base - $descuento;
+
+                    if($this->detalleCompra[$key]['tiene_iva'] == 1){
+                        $iva = number_format($base * 0.12, 2, '.', '');
+                    }
+                    //total
+                    $total = $base + $iva;
+                    $this->detalleCompra[$key]['total'] = $total;
+                    $this->detalleCompra[$key]['iva'] = $iva;
+                }
+            }
+
+            $this->calcularTotales();
+    }
+
+    public function calcularTotales(){
+
+        $this->totalCompra=0;
+        $this->totalIva=0;
+        $this->totalDescuento=0;
+        $this->totalItems=0;
+        $this->totalCantidad=0;
+
+        foreach ($this->detalleCompra as $key => $value) {
+            $this->totalCompra += $value['total'];
+            $this->totalIva += $value['iva'];
+            $this->totalDescuento += $value['descuento'];
+            $this->totalItems++;
+            $this->totalCantidad += $value['cantidad'];
+        }
+    }
+
+    public function deleteDetalle($codigo){
+
+        foreach ($this->detalleCompra as $key => $value) {
+            if($value['codigo'] == $codigo){
+                unset($this->detalleCompra[$key]);
+            }
+        }
+
+        $this->calcularTotales();
+    }
+
+    public function editarDetalle($codigo){
+
+            foreach ($this->detalleCompra as $key => $value) {
+
+                if($value['codigo'] == $codigo){
+                    $this->editarDetalleActive = true;
+                    $this->nombreAgrega = $this->detalleCompra[$key]['nombre'];
+                    $this->cantidadAgrega = $this->detalleCompra[$key]['cantidad'];
+                    $this->decuentoAgrega = number_format( $this->detalleCompra[$key]['descuento'] / $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+                    $this->costoAgrega = $this->detalleCompra[$key]['costo'];
+                    $this->tieneIvaAgrega = $this->detalleCompra[$key]['tiene_iva'];
+                    $this->productDetalle= ProductosModel::where('codigo', $codigo)->first();
+                    $this->openModal();
+                }
+            }
+    }
+
+
 }

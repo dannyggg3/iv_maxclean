@@ -8,4 +8,32 @@ use Illuminate\Database\Eloquent\Model;
 class ComprasDetalleModel extends Model
 {
     use HasFactory;
+
+    protected $table = 'detalle_compras';
+
+    protected $fillable = [
+        'costo',
+        'descuento',
+        'iva',
+        'lote',
+        'fecha',
+        'cantidad',
+        'compras_id',
+        'productos_id'
+    ];
+
+    // Desactivar los timestamps si no se usan en la tabla
+    public $timestamps = false;
+
+    // Relación con la tabla compras
+    public function compra()
+    {
+        return $this->belongsTo(Compra::class, 'compras_id');
+    }
+
+    // Relación con la tabla productos
+    public function producto()
+    {
+        return $this->belongsTo(Producto::class, 'productos_id');
+    }
 }

@@ -447,6 +447,7 @@
  <script src="tema/xhtml/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 
 
+
  <script src="tema/xhtml/vendor/select2/js/select2.full.min.js"></script>
  <script src="tema/xhtml/js/plugins-init/select2-init.js"></script>
 
