@@ -25,6 +25,7 @@ class ProductosModel extends Model
         'estado',
         'tipo_producto_id',
         'unidades_id',
+        'tiene_iva',
         'iva_incluido'
     ];
 

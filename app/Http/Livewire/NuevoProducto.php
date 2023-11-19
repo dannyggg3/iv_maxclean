@@ -35,6 +35,7 @@ class NuevoProducto extends Component
             $estado,
             $tipo_producto_id,
             $unidades_id,
+            $tiene_iva,
             $iva_incluido;
 
     public $isOpen = false;
@@ -51,15 +52,12 @@ class NuevoProducto extends Component
 
     public function mount()
     {
-
         //valida si existe una variable en la url
         if(isset($_GET['productoId'])){
             $this->productoId = $_GET['productoId'];
             $this->cargarProducto($this->productoId);
         }
-
         $this->cargarDatos();
-
     }
 
 
@@ -121,6 +119,7 @@ class NuevoProducto extends Component
         $this->tipo_producto_id = '';
         $this->unidades_id = '';
         $this->iva_incluido = '';
+        $this->tiene_iva = '';
 
     }
 
@@ -131,7 +130,7 @@ class NuevoProducto extends Component
 
         if($this->productoId == ''){
             $this->validate([
-                'nombre' => 'required|min:3|max:200',
+                'nombre' => 'required|min:3|max:200|unique:productos,nombre',
                 'codigo' => 'required|min:3|max:40|unique:productos,codigo',
                 'costo' => 'required|numeric',
                 'precio' => 'required|numeric',
@@ -144,15 +143,15 @@ class NuevoProducto extends Component
                 'tipo_producto_id' => 'required',
                 'unidades_id' => 'required',
                 'imagenCarga' => 'image|max:1024',
+                'tiene_iva' => 'required',
             ]);
         }else{
             $this->validate([
-                'nombre' => 'required',
-                'codigo' => 'required|min:3|max:40|unique:productos,codigo',
+                'nombre' => 'required|min:3',
+                'codigo' => 'required|min:3',
                 'costo' => 'required|numeric',
                 'precio' => 'required|numeric',
                 'cantidad_alerta' => 'required',
-                'ubicacion' => 'required',
                 'detalle' => 'required',
                 'lote_fecha' => 'required',
                 'estado' => 'required',
@@ -161,6 +160,7 @@ class NuevoProducto extends Component
                 'marcas_id' => 'required',
                 'tipo_producto_id' => 'required',
                 'unidades_id' => 'required',
+                'tiene_iva' => 'required',
             ]);
         }
 
@@ -188,6 +188,7 @@ class NuevoProducto extends Component
             'tipo_producto_id' => $this->tipo_producto_id,
             'unidades_id' => $this->unidades_id,
             'iva_incluido' => $this->iva_incluido,
+            'tiene_iva' => $this->tiene_iva,
         ]);
 
 
@@ -226,6 +227,7 @@ class NuevoProducto extends Component
             $this->tipo_producto_id = $producto->tipo_producto_id;
             $this->unidades_id = $producto->unidades_id;
             $this->iva_incluido = $producto->iva_incluido;
+            $this->tiene_iva = $producto->tiene_iva;
         }
     }
 

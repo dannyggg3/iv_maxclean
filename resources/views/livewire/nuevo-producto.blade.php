@@ -105,7 +105,7 @@
 
                        {{-- iva_incluido y cantidad_alerta --}}
                        <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="mb-3">
                                 <label for="iva_incluido" class="col-form-label">IVA Incluido:</label>
                                 <select class="form-control" wire:model="iva_incluido">
@@ -116,7 +116,22 @@
                                 @error('iva_incluido') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
-                        <div class="col-md-6">
+
+                        {{-- tiene_iva --}}
+
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="tiene_iva" class="col-form-label">Producto con IVA:</label>
+                                <select class="form-control" wire:model="tiene_iva">
+                                    <option value="">Seleccione</option>
+                                    <option value="1">Si</option>
+                                    <option value="0">No</option>
+                                </select>
+                                @error('tiene_iva') <span class="text-danger error">{{ $message }}</span>@enderror
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
                             <div class="mb-3">
                                 <label for="cantidad_alerta" class="col-form-label">Cantidad Alerta:</label>
                                 <input type="number" class="form-control"  wire:model="cantidad_alerta">
