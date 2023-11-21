@@ -190,6 +190,11 @@
                     </form>
                 </div>
                 <div class="modal-footer">
+                    @if(session()->has('messageDoc'))
+                        <div class="alert alert-danger">
+                            {{ session('messageDoc') }}
+                        </div>
+                    @endif
                     <button  wire:click="closeModal()" type="button" class="btn btn-secondary" data-dismiss="modal" >Cerrar</button>
                     <button  wire:click="store()" type="button" class="btn btn-primary" >Guardar</button>
                 </div>

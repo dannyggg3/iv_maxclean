@@ -6,6 +6,7 @@ use App\Models\ProveedorModel;
 use App\Models\TipoIdentificacionModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Utils;
 
 class Proveedores extends Component
 {
@@ -110,6 +111,21 @@ class Proveedores extends Component
             $this->validate([
                 'proveedorDocumento' => 'required|unique:proveedores,documento',
             ]);
+        }
+
+        if($this->proveedorTipoIdentificacionId == '05'){
+            if(!Utils::validaCedula($this->proveedorDocumento)){
+                $this->emit('doneLoading');
+                session()->flash('messageDoc', 'Cedula incorrecta.');
+                return;
+
+            }
+        }else if($this->proveedorTipoIdentificacionId == '04'){
+            if(!Utils::validaRuc($this->proveedorDocumento)){
+                $this->emit('doneLoading');
+                session()->flash('messageDoc', 'Ruc incorrecto.');
+                return;
+            }
         }
 
 

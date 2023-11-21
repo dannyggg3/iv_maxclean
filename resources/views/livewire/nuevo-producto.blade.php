@@ -105,7 +105,7 @@
 
                        {{-- iva_incluido y cantidad_alerta --}}
                        <div class="row">
-                        <div class="col-md-4">
+                        {{--<div class="col-md-4">
                             <div class="mb-3">
                                 <label for="iva_incluido" class="col-form-label">IVA Incluido:</label>
                                 <select class="form-control" wire:model="iva_incluido">
@@ -115,7 +115,7 @@
                                 </select>
                                 @error('iva_incluido') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
-                        </div>
+                        </div> --}}
 
                         {{-- tiene_iva --}}
 
@@ -138,12 +138,8 @@
                                 @error('cantidad_alerta') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
-                    </div>
 
-                    {{--  categorias_id y marca_id --}}
-
-                    <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="mb-3">
                                 <label for="categorias_id" class="col-form-label">Categoría:</label>
                                 <select class="form-control" wire:model="categorias_id">
@@ -155,6 +151,13 @@
                                 @error('categorias_id') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
+
+                    </div>
+
+                    {{--  categorias_id y marca_id --}}
+
+                    <div class="row">
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="marcas_id" class="col-form-label">Marca:</label>
@@ -165,23 +168,6 @@
                                     @endforeach
                                 </select>
                                 @error('marcas_id') <span class="text-danger error">{{ $message }}</span>@enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- tipo_producto_id y unidades_id --}}
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="tipo_producto_id" class="col-form-label">Tipo Producto:</label>
-                                <select class="form-control" wire:model="tipo_producto_id">
-                                    <option value="">Seleccione</option>
-                                    @foreach ($tipoProductos as $tipo_producto)
-                                        <option value="{{$tipo_producto->id}}">{{$tipo_producto->tipo}}</option>
-                                    @endforeach
-                                </select>
-                                @error('tipo_producto_id') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -197,6 +183,10 @@
                             </div>
                         </div>
                     </div>
+
+                    {{-- tipo_producto_id y unidades_id --}}
+
+
 
                     {{-- imagenCarga y estado --}}
 

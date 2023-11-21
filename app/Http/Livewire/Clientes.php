@@ -7,7 +7,7 @@ use App\Models\ClientesModel;
 use App\Models\TipoIdentificacionModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
-
+use App\Http\Controllers\Utils;
 
 class Clientes extends Component
 {
@@ -102,6 +102,11 @@ class Clientes extends Component
     public function store()
     {
 
+
+
+
+
+
         $this->validate([
             'clienteDocumento' => 'required',
             'clienteNombre' => 'required',
@@ -119,6 +124,25 @@ class Clientes extends Component
         }
 
         $this->emit('loading');
+
+        //validar cedula oa ruc
+
+        if($this->clienteTipoIdentificacion == '05'){
+            if(!Utils::validaCedula($this->clienteDocumento)){
+                $this->emit('doneLoading');
+                session()->flash('messageDoc', 'Cedula incorrecta.');
+                return;
+
+            }
+        }else if($this->clienteTipoIdentificacion == '04'){
+            if(!Utils::validaRuc($this->clienteDocumento)){
+                $this->emit('doneLoading');
+                session()->flash('messageDoc', 'Ruc incorrecto.');
+                return;
+            }
+        }
+
+
 
 
         ClientesModel::updateOrCreate(['id' => $this->clienteId], [

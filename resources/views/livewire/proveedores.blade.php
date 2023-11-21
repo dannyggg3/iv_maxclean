@@ -27,6 +27,9 @@
                         {{-- <div class="col-xl-3 col-sm-6">
                              <input class="form-control mb-xl-0 mb-3" type="text" id="datepicker">
                         </div> --}}
+
+
+
                         <div class="col-xl-3 col-sm-6">
                             {{-- <button wire:click="filter_list" class="btn btn-info" title="Click here to Search" type="button"><i class="fa fa-search me-1"></i>Filtrar</button> --}}
                             <button wire:click="rFiltros" class="btn btn-danger light" title="Click here to remove filter" type="button">Remover filtros</button>
@@ -190,6 +193,11 @@
                     </form>
                 </div>
                 <div class="modal-footer">
+                    @if(session()->has('messageDoc'))
+                        <div class="alert alert-danger">
+                            {{ session('messageDoc') }}
+                        </div>
+                    @endif
                     <button  wire:click="closeModal()" type="button" class="btn btn-secondary" data-dismiss="modal" >Cerrar</button>
                     <button  wire:click="store()" type="button" class="btn btn-primary" >Guardar</button>
                 </div>

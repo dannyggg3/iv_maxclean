@@ -52,6 +52,7 @@ class NuevoProducto extends Component
 
     public function mount()
     {
+        $this->resetInputFields();
         //valida si existe una variable en la url
         if(isset($_GET['productoId'])){
             $this->productoId = $_GET['productoId'];
@@ -115,10 +116,10 @@ class NuevoProducto extends Component
         $this->imagen = '';
         $this->detalle = '';
         $this->lote_fecha = 0;
-        $this->estado = '';
-        $this->tipo_producto_id = '';
+        $this->estado = 1;
+        $this->tipo_producto_id = 1;
         $this->unidades_id = '';
-        $this->iva_incluido = '';
+        $this->iva_incluido = 1;
         $this->tiene_iva = '';
 
     }
@@ -137,10 +138,8 @@ class NuevoProducto extends Component
                 'detalle' => 'required|min:3|max:200',
 
                 'estado' => 'required',
-                'iva_incluido' => 'required',
                 'categorias_id' => 'required',
                 'marcas_id' => 'required',
-                'tipo_producto_id' => 'required',
                 'unidades_id' => 'required',
                 'imagenCarga' => 'image|max:1024',
                 'tiene_iva' => 'required',
@@ -155,10 +154,8 @@ class NuevoProducto extends Component
                 'detalle' => 'required',
 
                 'estado' => 'required',
-                'iva_incluido' => 'required',
                 'categorias_id' => 'required',
                 'marcas_id' => 'required',
-                'tipo_producto_id' => 'required',
                 'unidades_id' => 'required',
                 'tiene_iva' => 'required',
             ]);
