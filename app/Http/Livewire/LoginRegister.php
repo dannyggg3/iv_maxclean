@@ -35,7 +35,7 @@ class LoginRegister extends Component
                 //guardar usuario registrado en variable de sesion
                 $this->users = Auth::user();
                 //redireccionar a la pagina de inicio
-                return redirect()->to('/home');
+                return redirect()->to('/tablero');
         }else{
             session()->flash('error', 'Error de clave o usuario.');
         }

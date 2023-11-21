@@ -1,3 +1,7 @@
-<div>
-    {{-- Nothing in the world is as soft and yielding as water. --}}
-</div>
+@extends('layouts.app')
+
+@section('content')
+
+    @livewire('tablero')
+
+@endsection

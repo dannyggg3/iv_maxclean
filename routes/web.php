@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Auth;
 //si no esta registrado redireccionar a la pagina de login
 Route::get('/', function () {
     if(Auth::check()){
-        return view('livewire.categorias');
+        return redirect()->to('/tablero');
+
     }else{
         return redirect()->to('/login');
     }
@@ -39,5 +40,6 @@ Route::view('/nueva-compra', 'livewire.secciones.nueva-compra')->name('nueva-com
 Route::view('/lista-compras', 'livewire.secciones.lista-compras')->name('lista-compras');
 Route::view('/nueva-venta', 'livewire.secciones.nueva-venta')->name('nueva-venta');
 Route::view('/lista-ventas', 'livewire.secciones.lista-ventas')->name('lista-ventas');
+Route::view('/tablero', 'livewire.secciones.tablero')->name('tablero');
 Route::view('login','livewire.home');
 
