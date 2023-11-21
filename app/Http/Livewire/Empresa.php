@@ -68,6 +68,7 @@ class Empresa extends Component
 
 
 
+        $this->emit('loading');
 
 
         $datos=EmpresaModel::where('id',1)->first();
@@ -84,7 +85,7 @@ class Empresa extends Component
         $datos->clave_firma=$this->claveFirma;
         $datos->regimen=$this->regimen;
         $datos->save();
-
+        $this->emit('doneLoading');
         session()->flash('message',
        'Datos actualizados correctamente.');
 

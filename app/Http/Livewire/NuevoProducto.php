@@ -164,7 +164,7 @@ class NuevoProducto extends Component
             ]);
         }
 
-
+        $this->emit('loading');
 
         if($this->imagenCarga != null){
             $this->imagenCarga->store('productos', 'public');
@@ -192,23 +192,32 @@ class NuevoProducto extends Component
         ]);
 
 
+          $this->emit('doneLoading');
+
         session()->flash('message',
             $this->productoId ? 'Producto actualizado' : 'Producto creada.');
         $this->resetInputFields();
     }
 
     public function cargarDatos(){
+        $this->emit('loading');
+
         $this->categorias = CategoriaModel::where('estado', 1)->get();
         $this->marcas = MarcaModel::where('estado', 1)->get();
         $this->tipoProductos = TipoProductoModel::all();
         $this->unidades = UnidadesModel::where('estado', 1)->get();
+        $this->emit('doneLoading');
     }
 
     public function cargarProducto($id){
 
+        $this->emit('loading');
+
+
         $producto = ProductosModel::find($id);
 
         if(!$producto){
+            $this->emit('doneLoading');
             session()->flash('message','Producto no encontrado.');
         }else{
             $this->productoId = $producto->id;
@@ -228,6 +237,7 @@ class NuevoProducto extends Component
             $this->unidades_id = $producto->unidades_id;
             $this->iva_incluido = $producto->iva_incluido;
             $this->tiene_iva = $producto->tiene_iva;
+            $this->emit('doneLoading');
         }
     }
 

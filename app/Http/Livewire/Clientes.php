@@ -73,7 +73,7 @@ class Clientes extends Component
         // $this->emit('table');
         $this->emit('openModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
 
     }
 
@@ -82,7 +82,7 @@ class Clientes extends Component
         // $this->emit('table');
         $this->emit('closeModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
     }
 
     private function resetInputFields()
@@ -118,6 +118,7 @@ class Clientes extends Component
             ]);
         }
 
+        $this->emit('loading');
 
 
         ClientesModel::updateOrCreate(['id' => $this->clienteId], [
@@ -131,6 +132,7 @@ class Clientes extends Component
             'id_tipo_identificacion' => $this->clienteTipoIdentificacion,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->clienteId ? 'Cliente actualizado.' : 'Cliente creado.');
 
@@ -140,6 +142,8 @@ class Clientes extends Component
 
     public function edit($id)
     {
+
+        $this->emit('loading');
 
         $cliente = ClientesModel::findOrFail($id);
         $this->clienteId = $id;
@@ -151,7 +155,7 @@ class Clientes extends Component
         $this->clienteEmail = $cliente->email;
         $this->clienteEstado = $cliente->estado;
         $this->clienteTipoIdentificacion = $cliente->id_tipo_identificacion;
-
+        $this->emit('doneLoading');
         $this->openModal();
     }
 
@@ -164,14 +168,19 @@ class Clientes extends Component
     //ACTIVAR Y DESACTIVAR CATEGORIA
     public function estado($id)
     {
+
+        $this->emit('loading');
+
         $categoria = ClientesModel::findOrFail($id);
         if ($categoria->estado == 1) {
             $categoria->estado = 0;
             $categoria->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Cliente desactivado.');
         } else {
             $categoria->estado = 1;
             $categoria->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Cliente activado.');
         }
     }

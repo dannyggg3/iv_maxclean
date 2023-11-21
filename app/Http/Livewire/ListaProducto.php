@@ -73,11 +73,16 @@ class ListaProducto extends Component
 
     public function verDetalle($id)
     {
+        $this->emit('loading');
+
+
         $this->detalle= ProductosModel::with('categoria', 'marca', 'tipoProducto', 'unidad', 'sucursal' )->where('id', $id)->first();
         if(!$this->detalle){
+            $this->emit('doneLoading');
             session()->flash('message',
             'No se encontró el producto.');
         }else{
+            $this->emit('doneLoading');
             $this->openModal();
         }
     }

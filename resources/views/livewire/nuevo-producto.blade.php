@@ -80,7 +80,7 @@
                     {{-- detalle y lote_fecha --}}
                     <div class="row">
 
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label for="detalle" class="col-form-label">Detalle:</label>
                                 <input type="text" class="form-control"  wire:model="detalle">

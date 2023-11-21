@@ -459,14 +459,26 @@
 <script src="tema/xhtml/js/demo.js"></script>
 <script src="tema/xhtml/js/styleSwitcher.js"></script>
 <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+        window.livewire.on('loading', () => {
+            loading();
+        });
+
+        window.livewire.on('doneLoading', () => {
+            loadingOff();
+        });
+    });
+
+
     function loading(){
-        //display none al id #preloader
-        document.getElementById('preloader').style.display = 'none'
+        document.getElementById('preloader').style.display = '';
     }
 
     function loadingOff(){
-        //display none al id #preloader
-        document.getElementById('preloader').style.display = 'fixed'
+        document.getElementById('preloader').style.display = 'none';
+        //subir la pantalla al inicio
+        window.scrollTo(0, 0);
     }
 
 </script>

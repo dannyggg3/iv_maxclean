@@ -63,7 +63,7 @@ class Proveedores extends Component
         // $this->emit('table');
         $this->emit('openModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
 
     }
 
@@ -72,7 +72,7 @@ class Proveedores extends Component
         // $this->emit('table');
         $this->emit('closeModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
     }
 
     private function resetInputFields()
@@ -103,6 +103,9 @@ class Proveedores extends Component
             'proveedorTipoIdentificacionId' => 'required',
         ]);
 
+        $this->emit('loading');
+
+
         if(!$this->proveedorId){
             $this->validate([
                 'proveedorDocumento' => 'required|unique:proveedores,documento',
@@ -121,6 +124,7 @@ class Proveedores extends Component
             'tipo_identificacion_id' => $this->proveedorTipoIdentificacionId,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->proveedorId ? 'Cliente actualizado.' : 'Cliente creado.');
 
@@ -130,6 +134,8 @@ class Proveedores extends Component
 
     public function edit($id)
     {
+
+        $this->emit('loading');
 
         $proveedor = ProveedorModel::findOrFail($id);
 
@@ -143,7 +149,7 @@ class Proveedores extends Component
         $this->proveedorEstado = $proveedor->estado;
         $this->proveedorTipoIdentificacionId = $proveedor->tipo_identificacion_id;
 
-
+        $this->emit('doneLoading');
         $this->openModal();
     }
 

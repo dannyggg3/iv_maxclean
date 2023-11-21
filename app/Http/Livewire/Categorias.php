@@ -113,6 +113,7 @@ class Categorias extends Component
             ]);
         }
 
+        $this->emit('loading');
 
 
         if($this->imagenCarga != null){
@@ -127,6 +128,7 @@ class Categorias extends Component
             'estado' => $this->categoriaEstado,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->categoriaId ? 'Categoría actualizada.' : 'Categoría creada.');
 
@@ -137,12 +139,16 @@ class Categorias extends Component
     public function edit($id)
     {
 
+
+        $this->emit('loading');
+
         $categoria = CategoriaModel::findOrFail($id);
         $this->categoriaId = $id;
         $this->categoriaNombre = $categoria->categoria;
         $this->categoriaImagen = $categoria->imagen;
         $this->categoriaEstado = $categoria->estado;
 
+        $this->emit('doneLoading');
         $this->openModal();
     }
 
@@ -155,16 +161,23 @@ class Categorias extends Component
     //ACTIVAR Y DESACTIVAR CATEGORIA
     public function estado($id)
     {
+
+        $this->emit('loading');
+
+
         $categoria = CategoriaModel::findOrFail($id);
         if ($categoria->estado == 1) {
             $categoria->estado = 0;
             $categoria->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Categoría desactivada.');
         } else {
             $categoria->estado = 1;
             $categoria->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Categoría activada.');
         }
+
     }
 
 

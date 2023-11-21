@@ -13,9 +13,10 @@ var W3Crm = function(){
 	var handlePreloader = function(){
         $('#main-wrapper').addClass('show');
 		setTimeout(function() {
-			jQuery('#preloader').remove();
+            //ocultar el preloader con style
+            document.getElementById('preloader').style.display = 'none';
 			$('#main-wrapper').addClass('show');
-		},800);
+		},100);
 
 	}
 

@@ -82,6 +82,8 @@ class Unidades extends Component
             'estado' => 'required',
 
         ]);
+        $this->emit('loading');
+
 
         UnidadesModel::updateOrCreate(['id' => $this->unidadId], [
             'unidad' => $this->unidad,
@@ -89,6 +91,7 @@ class Unidades extends Component
             'simbolo' => $this->simbolo,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->unidadId ? 'Unidad actualizada.' : 'Unidad creada.');
 
@@ -98,21 +101,25 @@ class Unidades extends Component
 
     public function edit($id)
     {
+        $this->emit('loading');
+
         $unidad = UnidadesModel::findOrFail($id);
         $this->unidadId = $id;
         $this->unidad = $unidad->unidad;
         $this->estado = $unidad->estado;
         $this->simbolo = $unidad->simbolo;
-
+        $this->emit('doneLoading');
         $this->openModal();
     }
 
     public function estado($id)
     {
+        $this->emit('loading');
+
         $unidad = UnidadesModel::findOrFail($id);
         $unidad->estado = $unidad->estado == 1 ? 0 : 1;
         $unidad->save();
-
+        $this->emit('doneLoading');
         session()->flash('message', $unidad->estado == 1 ? 'Unidad activada.' : 'Unidad desactivada.');
     }
 

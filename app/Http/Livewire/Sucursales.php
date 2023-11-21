@@ -79,6 +79,8 @@ class Sucursales extends Component
             'devolucion' => 'required',
         ]);
 
+        $this->emit('loading');
+
         SucursalesModel::updateOrCreate(['id' => $this->sucursalId], [
             'local' => $this->local,
             'establecimiento' => $this->establecimiento,
@@ -91,6 +93,7 @@ class Sucursales extends Component
             'devolucion' => $this->devolucion,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->sucursalId ? 'Sucursal actualizada.' : 'Sucursal creada.');
 
@@ -100,6 +103,9 @@ class Sucursales extends Component
 
     public function edit($id)
     {
+
+        $this->emit('loading');
+
         $sucursal = SucursalesModel::findOrFail($id);
         $this->sucursalId = $id;
         $this->local = $sucursal->local;
@@ -111,7 +117,7 @@ class Sucursales extends Component
         $this->estado = $sucursal->estado;
         $this->direccion = $sucursal->direccion;
         $this->devolucion = $sucursal->devolucion;
-
+        $this->emit('doneLoading');
         $this->openModal();
     }
 
@@ -123,10 +129,12 @@ class Sucursales extends Component
 
     public function estado($id)
     {
+        $this->emit('loading');
+
         $sucursal = SucursalesModel::findOrFail($id);
         $sucursal->estado = $sucursal->estado == 1 ? 0 : 1;
         $sucursal->save();
-
+        $this->emit('doneLoading');
         session()->flash('message', $sucursal->estado == 1 ? 'Sucursal activada.' : 'Sucursal desactivada.');
     }
 
@@ -135,7 +143,7 @@ class Sucursales extends Component
         // $this->emit('table');
         $this->emit('openModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
 
     }
 
@@ -144,7 +152,7 @@ class Sucursales extends Component
         // $this->emit('table');
         $this->emit('closeModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
     }
 
     public function rFiltros()

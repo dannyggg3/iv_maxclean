@@ -135,7 +135,15 @@ class NuevaCompra extends Component
 
     public function cargarCompra($id){
 
+        $this->emit('loading');
+
         $compra = ComprasModel::where('id', $id)->first();
+
+        if(!$compra){
+            $this->emit('doneLoading');
+            session()->flash('message','La compra no existe');
+
+        }
 
         $this->referencia = $compra->referencia;
 
@@ -176,6 +184,8 @@ class NuevaCompra extends Component
 
             $this->detalleCompra[] = $detalle;
         }
+
+        $this->emit('doneLoading');
 
         $this->calcularTotales();
 
@@ -374,8 +384,11 @@ class NuevaCompra extends Component
 
     public function editarDetalle($codigo){
 
-            foreach ($this->detalleCompra as $key => $value) {
 
+
+            $this->emit('loading');
+
+            foreach ($this->detalleCompra as $key => $value) {
                 if($value['codigo'] == $codigo){
                     $this->editarDetalleActive = true;
                     $this->nombreAgrega = $this->detalleCompra[$key]['nombre'];
@@ -385,8 +398,10 @@ class NuevaCompra extends Component
                     $this->tieneIvaAgrega = $this->detalleCompra[$key]['tiene_iva'];
                     $this->productDetalle= ProductosModel::where('codigo', $codigo)->first();
                     $this->openModal();
+                    $this->emit('doneLoading');
                 }
             }
+            $this->emit('doneLoading');
     }
 
     public function guardar(){
@@ -408,6 +423,7 @@ class NuevaCompra extends Component
         ]);
 
 
+        $this->emit('loading');
 
         if($this->documento_cargado){
             $this->documento_cargado->store('compras', 'public');
@@ -475,6 +491,7 @@ class NuevaCompra extends Component
             }
         }
 
+        $this->emit('doneLoading');
         session()->flash('message','Compra guardada correctamente');
         $this->limpiarTodo();
 
@@ -483,6 +500,7 @@ class NuevaCompra extends Component
     //update sucrusal_id
     public function updatedSucursalesId($value)
     {
+        $this->emit('loading');
 
 
         $this->sucursales_id = $value;
@@ -493,11 +511,15 @@ class NuevaCompra extends Component
             $sucrsal->compra = str_pad($sucrsal->compra, 9, "0", STR_PAD_LEFT);
 
             $this->documento = $sucrsal->establecimiento.'-'.$sucrsal->punto_emision.'-'.$sucrsal->compra;
+
         }
+        $this->emit('doneLoading');
     }
 
     //limpiar todo
     public function limpiarTodo(){
+
+        $this->emit('loading');
 
         $this->referencia = '';
         $this->fecha = date('Y-m-d');
@@ -531,6 +553,7 @@ class NuevaCompra extends Component
         $this->totalItems = 0;
         $this->totalCantidad = 0;
         $this->editarDetalleActive = false;
+        $this->emit('doneLoading');
     }
 
 }

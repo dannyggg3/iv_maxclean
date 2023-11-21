@@ -77,7 +77,7 @@ class Marcas extends Component
         // $this->emit('table');
         $this->emit('openModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
 
     }
 
@@ -86,7 +86,7 @@ class Marcas extends Component
         // $this->emit('table');
         $this->emit('closeModal');
 
-        $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
+
     }
 
     private function resetInputFields()
@@ -114,6 +114,8 @@ class Marcas extends Component
             ]);
         }
 
+        $this->emit('loading');
+
         if($this->imagenCarga != null){
             $this->imagenCarga->store('marcas', 'public');
             $this->marcaImagen = $this->imagenCarga->hashName();
@@ -126,6 +128,7 @@ class Marcas extends Component
             'estado' => $this->marcaEstado,
         ]);
 
+        $this->emit('doneLoading');
         session()->flash('message',
             $this->marcaId ? 'Marca actualizada.' : 'Marca creada.');
 
@@ -136,12 +139,15 @@ class Marcas extends Component
     public function edit($id)
     {
 
+        $this->emit('loading');
+
         $marca = MarcaModel::findOrFail($id);
         $this->marcaId = $id;
         $this->marcaNombre = $marca->marca;
         $this->marcaImagen = $marca->imagen;
         $this->marcaEstado = $marca->estado;
 
+        $this->emit('doneLoading');
         $this->openModal();
     }
 
@@ -154,14 +160,19 @@ class Marcas extends Component
     //ACTIVAR Y DESACTIVAR CATEGORIA
     public function estado($id)
     {
+
+        $this->emit('loading');
+
         $marca = MarcaModel::findOrFail($id);
         if ($marca->estado == 1) {
             $marca->estado = 0;
             $marca->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Marca desactivada.');
         } else {
             $marca->estado = 1;
             $marca->save();
+            $this->emit('doneLoading');
             session()->flash('message', 'Marca activada.');
         }
     }
