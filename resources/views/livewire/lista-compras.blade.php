@@ -90,10 +90,12 @@
                                 <td>{{$compra->estadoCV->estado}}</td>
                                 <td>
 
-                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
                                     <a href="/nueva-compra?compraId={{$compra->id}}" class="btn btn-primary" title="Editar"><i class="fa fa-eye"></i></a>
-                                    <button wire:click="estado({{ $compra->id }})" class="btn btn-info" title="Desactivar"><i class="fa fa-list"></i></button>
+                                    @if ($compra->estados_cv_id == 1)
+                                        <button wire:click="anular({{ $compra->id }})" class="btn btn-danger" title="Anular compra"><i class="fa fa-remove"></i></button>
+                                    @endif
 
+                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
                                 </td>
                             </tr>
                             @endforeach
@@ -108,4 +110,43 @@
         </div>
     </div>
 
+    {{-- modal anular  --}}
+
+    <div class="modal" id="modal-anular" tabindex="-1" role="dialog" wire:ignore.self>
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Confirmación</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p>Esta seguro de anular la compra.</p>
+              <p> <b>Se restará el stock de los productos que contiene la compra si aun estan disponibles</b> </p>
+            </div>
+            <div class="modal-footer">
+                   <!-- Mensajes de sesión -->
+                   @if(session()->has('messageError'))
+                   <div class="alert alert-danger">
+                       {{ session('messageError') }}
+                   </div>
+               @endif
+              <button wire:click="confirmaAnula()"  type="button" class="btn btn-danger">Anular</button>
+              <button  wire:click="closeModal()" type="button" class="btn btn-secondary" data-dismiss="modal" >Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
 </div>
+
+<script>
+
+    window.addEventListener('DOMContentLoaded', () => {
+        window.livewire.on('openModal', () => {
+            new bootstrap.Modal(document.getElementById('modal-anular')).show();
+        });
+
+        window.livewire.on('closeModal', () => {
+            bootstrap.Modal.getInstance(document.getElementById('modal-anular')).hide();
+        });
+    });
+</script>

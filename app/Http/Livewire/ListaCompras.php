@@ -5,6 +5,7 @@ namespace App\Http\Livewire;
 use Livewire\Component;
 use App\Models\ComprasModel;
 use App\Models\ComprasDetalleModel;
+use App\Models\ProductoSucursalModel;
 use Illuminate\Support\Facades\Auth;
 
 class ListaCompras extends Component
@@ -18,6 +19,8 @@ class ListaCompras extends Component
     public $url;
     //filtros
     public $fBusqueda, $fEstado;
+
+    public $compraAnular;
 
     public $paginate = 10;
 
@@ -70,6 +73,82 @@ class ListaCompras extends Component
     {
         $this->fBusqueda="";
         $this->fEstado="";
+    }
+
+    public function anular($id){
+        $this->compraAnular = $id;
+        $this->openModal();
+    }
+
+    public function openModal(){
+        $this->emit('openModal');
+    }
+    public function closeModal(){
+        $this->compraAnular =0;
+        $this->emit('closeModal');
+    }
+
+    public function confirmaAnula(){
+
+        $compra = ComprasModel::where('id', $this->compraAnular)->first();
+        $detalle = ComprasDetalleModel::with('producto')->where('compras_id', $this->compraAnular)->get();
+
+
+
+
+        $valida=true;
+        //valida q haya stock suficiente
+        foreach ($detalle as $key => $value) {
+            $id=$value->producto->id;
+
+            $ps=ProductoSucursalModel::where('productos_id', $id)->where('sucursales_id', $compra->sucursales_id)->first();
+
+            if($ps){
+                $stock = $ps->cantidad;}
+            else{
+                $stock = 0;
+            }
+            $cantidad = $value->cantidad;
+
+           if($stock < $cantidad){
+               $valida=false;
+           }
+        }
+
+        if($valida){
+            //anula la compra
+            $compra->estados_cv_id = 2;
+            $compra->save();
+
+            //devuelve el stock
+            foreach ($detalle as $key => $value) {
+
+
+                $id=$value->producto->id;
+                $ps=ProductoSucursalModel::where('productos_id', $id)->where('sucursales_id', $compra->sucursales_id)->first();
+                if($ps){
+                    $stock = $ps->cantidad;}
+                else{
+                    $stock = 0;
+                }
+                $cantidad = $value->cantidad;
+                $ps->cantidad = $ps->cantidad - $cantidad;
+                $ps->save();
+            }
+
+        }
+
+        //mesaage
+        if($valida){
+            session()->flash('message', 'Compra anulada correctamente.');
+            $this->closeModal();
+        }else{
+            session()->flash('messageError', 'No se puede anular la compra, no hay stock suficiente.');
+        }
+
+
+
+
     }
 
 }

@@ -531,12 +531,14 @@ public function guardar(){
             $this->emit('loading');
             $this->generaXML($venta->id,$venta->factura,$venta->claveacceso);
             $this->emit('doneLoading');
+            session()->flash('message','Venta guardada correctamente');
+        }else{
+            session()->flash('message','Nota de venta guardada correctamente');
+            $this->emit('doneLoading');
         }
-    $this->emit('doneLoading');
-    session()->flash('message','Compra guardada correctamente');
 
     $this->limpiarTodo();
-    $this->imprimir();
+
 }
 
 
@@ -828,7 +830,7 @@ public function generaXML($idVenta,$numdocumento,$claveacceso){
 
          $res= $this->firmaDocumentos($datosEmpresa->ambiente,$datosEmpresa->firma_electronica,$datosEmpresa->clave_firma, $numdocumento,$claveacceso);
 
-
+         $this->claveacceso=$claveacceso;
 
          if($res=='OK'){
                $resSD= $this->subirDocumento($datosEmpresa->ambiente,$numdocumento,$datosEmpresa->ruc,$claveacceso,'FAC');
@@ -842,7 +844,7 @@ public function generaXML($idVenta,$numdocumento,$claveacceso){
                     $xml = \simplexml_load_file($path);
 
                     $output= $this->getpdfsriF($claveacceso,null);
-                    $this->claveacceso=$claveacceso;
+
 
 
 
@@ -1471,6 +1473,7 @@ public function generaXML($idVenta,$numdocumento,$claveacceso){
          try {
             //adjunta el pdf y pasarle la data  a EnviarFactura
               $correo=  Mail::to($datosFactura->cliente->email)->send(new EnviarFactura($data));
+              $this->imprimir();
 
 
         } catch (\Exception $e) {

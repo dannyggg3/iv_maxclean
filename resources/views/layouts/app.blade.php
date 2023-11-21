@@ -103,7 +103,7 @@
                                 <a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <div class="header-info2 d-flex align-items-center">
                                         <div class="header-media">
-                                            <img src="tema/xhtml/images/tab/1.jpg" alt="">
+                                            <img src="imagenes/maxclean.jpeg" alt="">
                                         </div>
                                         <div class="header-info">
 
@@ -124,7 +124,7 @@
                                     <div class="card border-0 mb-0">
                                         <div class="card-header py-2">
                                             <div class="products">
-                                                <img src="tema/xhtml/images/tab/1.jpg" class="avatar avatar-md" alt="">
+                                                <img src="imagenes/maxclean.jpeg" class="avatar avatar-md" alt="">
                                                 <div>
                                                     @if(Auth::user())
                                                     <h6>{{ Auth::user()->name }}</h6>
