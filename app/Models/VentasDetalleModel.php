@@ -36,4 +36,8 @@ class VentasDetalleModel extends Model
     {
         return $this->belongsTo(ProductoSucursalModel::class, 'producto_sucursal_id');
     }
+
+    //productos
+
+
 }

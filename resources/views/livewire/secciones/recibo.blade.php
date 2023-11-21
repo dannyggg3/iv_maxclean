@@ -1,3 +1,7 @@
-<div>
-    {{-- Care about people's approval and you will be their prisoner. --}}
-</div>
+@extends('layouts.app')
+
+@section('content')
+
+    @livewire('recibo')
+
+@endsection

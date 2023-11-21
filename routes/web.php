@@ -41,5 +41,6 @@ Route::view('/lista-compras', 'livewire.secciones.lista-compras')->name('lista-c
 Route::view('/nueva-venta', 'livewire.secciones.nueva-venta')->name('nueva-venta');
 Route::view('/lista-ventas', 'livewire.secciones.lista-ventas')->name('lista-ventas');
 Route::view('/tablero', 'livewire.secciones.tablero')->name('tablero');
+Route::view('/recibo', 'livewire.secciones.recibo')->name('recibo');
 Route::view('login','livewire.home');
 
