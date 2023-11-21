@@ -1,4 +1,10 @@
+
 <section class="forms">
+
+    <div wire:loading.flex class="loading-overlay"  wire:target="guardar" >
+        <div class="spinner"></div>
+    </div>
+
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
@@ -10,6 +16,9 @@
                         <p class="italic"><small>Las etiquetas de campo marcadas con * son campos de entrada obligatorios.</small></p>
 
                         <div class="row" wire:ignore.self>
+
+
+
                             <div class="col-md-12">
                                 <div class="row">
                                     @if(session()->has('message'))
@@ -17,6 +26,8 @@
                                             {{ session('message') }}
                                         </div>
                                     @endif
+
+
 
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
@@ -253,10 +264,24 @@
                         </div>
 
                         @if ($ventaId == null)
-                            <button type="button" wire:click="agregarDetalle" name="update_btn" class="btn btn-primary mt-4">Agregar</button>
+                            <button  type="button" wire:click="agregarDetalle" name="update_btn" class="btn btn-primary mt-4">Agregar</button>
                         @endif
 
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="verPdf" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" class="modal modal-lg fade text-left" wire:ignore.self>
+        <div role="document" class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="modal-header" class="modal-title"> {{$nombreAgrega}} </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <iframe src="{{asset('storage/xml/1600643306001/'.$claveacceso.'.pdf')}}" width="100%" height="500px"></iframe>
                 </div>
             </div>
         </div>
@@ -272,6 +297,13 @@
             window.livewire.on('closeModal', () => {
                 bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
             });
+
+
+            //imprimir pdf
+            window.livewire.on('imprimir', () => {
+                new bootstrap.Modal(document.getElementById('verPdf')).show();
+            });
+
         });
 </script>
 

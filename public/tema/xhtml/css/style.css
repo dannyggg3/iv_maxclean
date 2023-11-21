@@ -10345,6 +10345,35 @@ label {
   .mb-xxl-4 {
     margin-bottom: 1.5rem !important; } }
 
+
+    .loading-overlay {
+        position: fixed; /* Posición fija para cubrir toda la pantalla */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex; /* Centra el spinner */
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.7); /* Fondo semitransparente */
+        z-index: 9999; /* Asegúrate de que esté por encima de otros elementos */
+    }
+
+    .spinner {
+        border: 4px solid rgba(0,0,0,0.1);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border-left-color: #09f;
+        animation: spin 1s ease infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+
 /* Editable */
 #preloader {
     opacity: 0.7;
@@ -10355,7 +10384,7 @@ label {
   position: fixed;
   z-index: 99999;
   width: 100%;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center; }
   #preloader .lds-ripple {

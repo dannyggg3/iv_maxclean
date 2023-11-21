@@ -46,12 +46,9 @@
         <!--*******************
         Preloader start
     ********************-->
-<div id="preloader">
-    <div class="lds-ripple">
-        <div></div>
-        <div></div>
-    </div>
-</div>
+
+
+
 <!--*******************
     Preloader end
 ********************-->
@@ -472,11 +469,11 @@
 
 
     function loading(){
-        document.getElementById('preloader').style.display = '';
+
     }
 
     function loadingOff(){
-        document.getElementById('preloader').style.display = 'none';
+
         //subir la pantalla al inicio
         window.scrollTo(0, 0);
     }

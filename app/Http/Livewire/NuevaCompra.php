@@ -57,6 +57,8 @@ class NuevaCompra extends Component
 
 
 
+
+
     public function updatedSearch($value)
     {
 

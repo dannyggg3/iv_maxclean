@@ -14,7 +14,7 @@ var W3Crm = function(){
         $('#main-wrapper').addClass('show');
 		setTimeout(function() {
             //ocultar el preloader con style
-            document.getElementById('preloader').style.display = 'none';
+           // document.getElementById('preloader').style.display = 'none';
 			$('#main-wrapper').addClass('show');
 		},100);
 
