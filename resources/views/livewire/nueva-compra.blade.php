@@ -31,7 +31,12 @@
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Fecha</label>
-                                            <input wire:model="fecha" type="date" name="fecha" class="form-control date" placeholder="Choose date">
+                                            @if ($compraId == null)
+                                                <input wire:model="fecha" type="date" name="fecha" class="form-control date" placeholder="Choose date"   >
+                                            @else
+                                                <input wire:model="fecha" type="date" name="fecha" class="form-control date" placeholder="Choose date"  readonly >
+                                            @endif
+
                                             @error('fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
                                     </div>
@@ -52,7 +57,7 @@
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Proveedor *</label>
-                                            <select wire:model="proveedores_id"  class="form-control " name="proveedores_id"  >
+                                            <select wire:model="proveedores_id"  class="form-control " name="proveedores_id"   >
                                                 <option value="">Selecciona un proveedor</option>
                                                 @foreach ($proveedores as $proveedor )
                                                     <option value="{{$proveedor->id}}">{{$proveedor->documento}} - {{$proveedor->nombre}}</option>
@@ -65,7 +70,7 @@
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group"></div>
                                             <label>Recibida *</label>
-                                            <select wire:model="recibida"  class="form-control " name="recibida"  >
+                                            <select wire:model="recibida"  class="form-control " name="recibida"   >
                                                 <option value="">Selecciona una opción</option>
                                                 <option value="1">Si</option>
                                                 <option value="0">No</option>
@@ -75,7 +80,7 @@
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Pagada *</label>
-                                            <select wire:model="pagada"  class="form-control " name="pagada"  >
+                                            <select wire:model="pagada"  class="form-control " name="pagada"   >
                                                 <option value="">Selecciona una opción</option>
                                                 <option value="1">Si</option>
                                                 <option value="0">No</option>
@@ -84,10 +89,10 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-4 mt-3">
+                                    {{-- <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Estado *</label>
-                                            <select  wire:model="estados_cv_id"  class="form-control " name="estados_cv_id"  >
+                                            <select  wire:model="estados_cv_id"  class="form-control " name="estados_cv_id"   >
                                                 <option value="">Seleccionaun estado</option>
                                                 @foreach ($estadosCV as $estadoCv)
                                                     <option value="{{$estadoCv->id}}">{{$estadoCv->estado}}</option>
@@ -95,12 +100,18 @@
                                             </select>
                                             @error('estados_cv_id') <span class="text-danger error">{{ $message }}</span>@enderror
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Documento adjunto</label> <i class="dripicons-question" data-toggle="tooltip" title="" data-original-title="Only jpg, jpeg, png, gif, pdf, csv, docx, xlsx and txt file is supported"></i>
+                                            @if ($compraId == null)
                                             <input wire:model="documento_cargado" type="file" name="document" class="form-control">
+
+                                            @else
+                                                <a href="{{asset('storage/'.$documento_adjunto)}}" target="_blank">Ver documento</a>
+                                            @endif
+
                                             @error('documento_cargado') <span class="text-danger error">{{ $message }}</span>@enderror
                                             </div>
                                     </div>
@@ -108,7 +119,11 @@
                                     <div class="col-md-4 mt-3">
                                         <div class="form-group">
                                             <label>Documento Referencia</label>
-                                            <input wire:model="referencia" type="text" name="document" class="form-control">
+                                            @if($compraId == null)
+                                            <input  wire:model="referencia" type="text" name="document" class="form-control">
+                                            @else
+                                                <input readonly wire:model="referencia" type="text" name="document" class="form-control">
+                                            @endif
                                             @error('referencia') <span class="text-danger error">{{ $message }}</span>@enderror
                                             </div>
                                     </div>
@@ -121,7 +136,11 @@
                                         <label>Seleccionar producto</label>
                                         <div class="search-box input-group">
                                             <button class="btn btn-secondary"><i class="fa fa-barcode"></i></button>
-                                            <input type="text" list="list-timezone" id="input-datalist"  wire:model="search"  name="product_code_name" id="lims_productcodeSearch" placeholder="Please type product code and select..." class="form-control ui-autocomplete-input" autocomplete="off">
+
+                                            @if ($compraId == null)
+                                                <input  type="text" list="list-timezone" id="input-datalist"  wire:model="search"  name="product_code_name" id="lims_productcodeSearch" placeholder="Please type product code and select..." class="form-control ui-autocomplete-input" autocomplete="off">
+                                            @endif
+
                                             <datalist id="list-timezone">
                                                 @foreach ($results as $producto)
                                                     <option data-value="{{$producto->codigo}}" value="{{$producto->codigo}} - {{$producto->nombre}}"></option>
@@ -156,7 +175,15 @@
                                                     <tr>
                                                         <td> <a wire:click="editarDetalle('{{$detalleCompra['codigo']}}')">{{$detalleCompra['nombre']}}</a> </td>
                                                         <td>{{$detalleCompra['codigo']}}</td>
-                                                        <td><input type="number" min="1"  wire:change="editCantidad($event.target.value,'{{$detalleCompra['codigo']}}')" class="form-control qty" name="qty[]" value="{{$detalleCompra['cantidad']}}" step="any" ></td>
+                                                        <td>
+                                                            @if ($compraId == null)
+                                                                <input type="number" min="1"  wire:change="editCantidad($event.target.value,'{{$detalleCompra['codigo']}}')" class="form-control qty" name="qty[]" value="{{$detalleCompra['cantidad']}}" step="any" >
+                                                            @else
+                                                                {{$detalleCompra['cantidad']}}
+                                                            @endif
+
+
+                                                        </td>
                                                         <td class="recieved-product-qty d-none"><input type="number" class="form-control recieved" name="recieved[]" value="{{$detalleCompra['cantidad']}}" step="any"></td>
                                                         {{-- <td><input type="number" wire:change="edit($event.target.value)" class="form-control batch-no" name="batch_no[]"  value="{{$detalleCompra['lote']}}"></td>
                                                         <td><input type="number" wire:change="edit($event.target.value)" class="form-control expired-date" name="expired_date[]"  value="{{$detalleCompra['fecha']}}"></td> --}}
@@ -164,7 +191,11 @@
                                                         <td class="discount">{{$detalleCompra['descuento']}}</td>
                                                         <td class="tax">{{$detalleCompra['iva']}}</td>
                                                         <td class="sub-total">{{ number_format($detalleCompra['total'],2, '.', '') }}</td>
-                                                        <td><button type="button" wire:click="deleteDetalle('{{$detalleCompra['codigo']}}')" class="ibtnDel btn btn-md btn-danger">Borrar</button></td>
+                                                        <td>
+                                                            @if ($compraId == null)
+                                                                <button type="button" wire:click="deleteDetalle('{{$detalleCompra['codigo']}}')" class="ibtnDel btn btn-md btn-danger">Borrar</button>
+                                                            @endif
+                                                        </td>
                                                     </tr>
 
                                                 @endforeach
@@ -202,7 +233,9 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <button type="button" wire:click="guardar" class="btn btn-primary mt-4" id="submit-btn">Enviar</button>
+                                    @if ($compraId == null)
+                                        <button type="button" wire:click="guardar" class="btn btn-primary mt-4" id="submit-btn">Enviar</button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -256,7 +289,10 @@
                         </div>
 
 
-                        <button type="button" wire:click="agregarDetalle" name="update_btn" class="btn btn-primary mt-4">Agregar</button>
+                        @if ($compraId == null)
+                            <button type="button" wire:click="agregarDetalle" name="update_btn" class="btn btn-primary mt-4">Agregar</button>
+                        @endif
+
                     </form>
                 </div>
             </div>

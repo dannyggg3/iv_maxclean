@@ -8,6 +8,7 @@ use App\Models\SucursalesModel;
 use App\Models\ComprasModel;
 use App\Models\ComprasDetalleModel;
 use App\Models\ProductosModel;
+use App\Models\ProductoSucursalModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 use stdClass;
@@ -31,6 +32,8 @@ class NuevaCompra extends Component
             $documento_cargado,
             $sucursales_id;
 
+    public $compraId;
+
     public $detalleCompra = [];
 
     //relaciones
@@ -53,6 +56,8 @@ class NuevaCompra extends Component
 
 
 
+
+
     public function updatedSearch($value)
     {
 
@@ -66,10 +71,14 @@ class NuevaCompra extends Component
             }
 
             //buscar en la base de datos que no esten en la tabla detalle
-            $this->results = ProductosModel::where('nombre', 'like', '%' . $this->search . '%')
+            $this->results = ProductosModel::where('estado', 1)
+                                ->where('tipo_producto_id', 1)
+                                ->where('nombre', 'like', '%' . $this->search . '%')
                                 ->orWhere('codigo', 'like', '%' . $this->search . '%')
                                 ->take(5) // Limitar los resultados a 5
                                 ->get();
+
+
 
             //si solo hay un resultado
             if(count($this->results) == 1){
@@ -115,7 +124,63 @@ class NuevaCompra extends Component
         $this->estadosCV = EstadosCVModel::where('tipo', 'COMPRA')->get();
         $this->proveedores = ProveedorModel::where('estado', 1)->get();
         $this->sucursales = SucursalesModel::where('estado', 1)->get();
+
+        if(isset($_GET['compraId'])){
+            $this->compraId = $_GET['compraId'];
+            $this->cargarCompra($this->compraId);
+        }
+
     }
+
+
+    public function cargarCompra($id){
+
+        $compra = ComprasModel::where('id', $id)->first();
+
+        $this->referencia = $compra->referencia;
+
+        $fecha= explode(' ', $compra->fecha);
+
+        $this->fecha = $fecha[0];
+
+        $this->nota = $compra->nota;
+        $this->estados_cv_id = $compra->estados_cv_id ? $compra->estados_cv_id : 1 ;
+        $this->proveedores_id = $compra->proveedores_id;
+        $this->total = $compra->total;
+        $this->iva = $compra->iva;
+        $this->documento = $compra->documento;
+        $this->pagada = $compra->pagada;
+        $this->recibida = $compra->recibida;
+        $this->documento_adjunto = $compra->documento_adjunto;
+        $this->sucursales_id = $compra->sucursales_id;
+
+        $detalle= ComprasDetalleModel::with('producto')->where('compras_id', $id)->get();
+
+        //llenar detalle
+
+        foreach ($detalle as $key => $value) {
+            $detalle=array(
+                'nombre' => $value->producto->nombre,
+                'codigo' => $value->producto->codigo,
+                'costo' => $value->costo,
+                'descuento' => $value->descuento,
+                'iva' => $value->iva,
+                'lote' => $value->lote,
+                'fecha' => $value->fecha,
+                'cantidad' => $value->cantidad,
+                'compras_id' => $value->compras_id,
+                'productos_id' => $value->productos_id,
+                'total' => $value->total,
+                'tiene_iva' => $value->tiene_iva
+            );
+
+            $this->detalleCompra[] = $detalle;
+        }
+
+        $this->calcularTotales();
+
+    }
+
 
     public function openModal()
     {
@@ -335,7 +400,6 @@ class NuevaCompra extends Component
         //validate
         $this->validate([
             'fecha' => 'required',
-            'estados_cv_id' => 'required',
             'proveedores_id' => 'required',
             'documento' => 'required',
             'pagada' => 'required',
@@ -361,7 +425,7 @@ class NuevaCompra extends Component
         $compra = ComprasModel::create([
             'referencia' => $this->referencia? $this->referencia : '',
             'fecha' => $this->fecha,
-            'estados_cv_id' => $this->estados_cv_id,
+            'estados_cv_id' => $this->estados_cv_id ? $this->estados_cv_id : 1,
             'proveedores_id' => $this->proveedores_id,
             'total' => $this->totalCompra,
             'iva' => $this->totalIva,
@@ -393,8 +457,25 @@ class NuevaCompra extends Component
         $sucrsal->compra = $sucrsal->compra + 1;
         $sucrsal->save();
 
-        session()->flash('message','Compra guardada correctamente');
+        //aumentar stock en la sucursal
+        foreach ($this->detalleCompra as $key => $value) {
+            $productoSucursal = ProductoSucursalModel::where('productos_id', $value['productos_id'])
+                                                        ->where('sucursales_id', $this->sucursales_id)
+                                                        ->first();
+            if($productoSucursal){
+                $productoSucursal->cantidad = $productoSucursal->cantidad + $value['cantidad'];
+                $productoSucursal->save();
+            }else{
+                $productoSucursal = ProductoSucursalModel::create([
+                    'productos_id' => $value['productos_id'],
+                    'cantidad' => $value['cantidad'],
+                    'sucursales_id' => $this->sucursales_id,
+                    'costo' => $value['costo']
+                ]);
+            }
+        }
 
+        session()->flash('message','Compra guardada correctamente');
         $this->limpiarTodo();
 
     }
@@ -402,15 +483,17 @@ class NuevaCompra extends Component
     //update sucrusal_id
     public function updatedSucursalesId($value)
     {
+
+
         $this->sucursales_id = $value;
 
-        $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+        if($this->compraId == null){
+            $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+            //agregar 0 a la izquierda
+            $sucrsal->compra = str_pad($sucrsal->compra, 9, "0", STR_PAD_LEFT);
 
-        //agregar 0 a la izquierda
-        $sucrsal->compra = str_pad($sucrsal->compra, 9, "0", STR_PAD_LEFT);
-
-        $this->documento = $sucrsal->establecimiento.'-'.$sucrsal->punto_emision.'-'.$sucrsal->compra;
-
+            $this->documento = $sucrsal->establecimiento.'-'.$sucrsal->punto_emision.'-'.$sucrsal->compra;
+        }
     }
 
     //limpiar todo
@@ -419,7 +502,7 @@ class NuevaCompra extends Component
         $this->referencia = '';
         $this->fecha = date('Y-m-d');
         $this->nota = '';
-        $this->estados_cv_id = '';
+        $this->estados_cv_id = 1;
         $this->proveedores_id = '';
         $this->total = 0;
         $this->iva = 0;

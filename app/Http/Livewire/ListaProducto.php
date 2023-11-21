@@ -20,9 +20,10 @@ class ListaProducto extends Component
 
 
     public $url;
-
     //filtros
     public $fBusqueda, $fEstado;
+
+    public $detalle;
 
     public $paginate = 10;
 
@@ -32,7 +33,7 @@ class ListaProducto extends Component
 
         if (Auth::check()) {
             // Creamos la consulta base que incluye las relaciones necesarias.
-            $query = ProductosModel::with('categoria', 'marca', 'tipoProducto', 'unidad');
+            $query = ProductosModel::with('categoria', 'marca', 'tipoProducto', 'unidad' );
 
             // Aplicamos los filtros según los valores de las propiedades del componente.
             if ($this->fBusqueda) {
@@ -68,6 +69,27 @@ class ListaProducto extends Component
     {
         $this->fBusqueda="";
         $this->fEstado="";
+    }
+
+    public function verDetalle($id)
+    {
+        $this->detalle= ProductosModel::with('categoria', 'marca', 'tipoProducto', 'unidad', 'sucursal' )->where('id', $id)->first();
+        if(!$this->detalle){
+            session()->flash('message',
+            'No se encontró el producto.');
+        }else{
+            $this->openModal();
+        }
+    }
+
+    public function openModal()
+    {
+        $this->emit('openModal');
+    }
+
+    public function closeModal()
+    {
+        $this->emit('closeModal');
     }
 
 

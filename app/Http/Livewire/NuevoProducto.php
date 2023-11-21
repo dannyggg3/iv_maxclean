@@ -31,7 +31,7 @@ class NuevoProducto extends Component
             $ubicacion,
             $imagen,
             $detalle,
-            $lote_fecha,
+            $lote_fecha=0,
             $estado,
             $tipo_producto_id,
             $unidades_id,
@@ -114,7 +114,7 @@ class NuevoProducto extends Component
         $this->ubicacion = '';
         $this->imagen = '';
         $this->detalle = '';
-        $this->lote_fecha = '';
+        $this->lote_fecha = 0;
         $this->estado = '';
         $this->tipo_producto_id = '';
         $this->unidades_id = '';
@@ -135,7 +135,7 @@ class NuevoProducto extends Component
                 'costo' => 'required|numeric',
                 'precio' => 'required|numeric',
                 'detalle' => 'required|min:3|max:200',
-                'lote_fecha' => 'required',
+
                 'estado' => 'required',
                 'iva_incluido' => 'required',
                 'categorias_id' => 'required',
@@ -153,7 +153,7 @@ class NuevoProducto extends Component
                 'precio' => 'required|numeric',
                 'cantidad_alerta' => 'required',
                 'detalle' => 'required',
-                'lote_fecha' => 'required',
+
                 'estado' => 'required',
                 'iva_incluido' => 'required',
                 'categorias_id' => 'required',

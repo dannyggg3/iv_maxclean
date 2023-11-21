@@ -29,12 +29,12 @@ class ComprasDetalleModel extends Model
     // Relación con la tabla compras
     public function compra()
     {
-        return $this->belongsTo(Compra::class, 'compras_id');
+        return $this->belongsTo(ComprasModel::class, 'compras_id');
     }
 
     // Relación con la tabla productos
     public function producto()
     {
-        return $this->belongsTo(Producto::class, 'productos_id');
+        return $this->belongsTo(ProductosModel::class, 'productos_id');
     }
 }

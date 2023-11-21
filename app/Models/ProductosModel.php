@@ -51,4 +51,10 @@ class ProductosModel extends Model
     {
         return $this->belongsTo(UnidadesModel::class, 'unidades_id');
     }
+
+    public function sucursal()
+    {
+        return $this->belongsToMany(SucursalesModel::class, 'producto_sucursal', 'productos_id', 'sucursales_id')
+            ->withPivot('lote', 'fecha', 'cantidad', 'costo');
+    }
 }

@@ -68,7 +68,7 @@
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <label for="ubicacion" class="col-form-label">Ubicación:</label>
-                                <input type="number" step="0.01"  class="form-control"  wire:model="ubicacion">
+                                <input type="text" step="0.01"  class="form-control"  wire:model="ubicacion">
                                 @error('ubicacion') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
                         </div>
@@ -88,7 +88,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
 
                             <div class="mb-3">
                                 <label for="lote_fecha" class="col-form-label">Lote y Fecha de expiración:</label>
@@ -100,7 +100,7 @@
                                 @error('lote_fecha') <span class="text-danger error">{{ $message }}</span>@enderror
                             </div>
 
-                        </div>
+                        </div> --}}
                     </div>
 
                        {{-- iva_incluido y cantidad_alerta --}}
