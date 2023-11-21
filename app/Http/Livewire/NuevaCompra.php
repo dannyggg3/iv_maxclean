@@ -11,7 +11,6 @@ use App\Models\ProductosModel;
 use App\Models\ProductoSucursalModel;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
-use stdClass;
 use Livewire\WithFileUploads;
 
 class NuevaCompra extends Component
@@ -204,8 +203,6 @@ class NuevaCompra extends Component
     {
         // $this->emit('table');
         $this->emit('closeModal');
-
-
     }
 
     public function render()
@@ -314,6 +311,7 @@ class NuevaCompra extends Component
     }
 
     public function editCantidad( $cantidad,$codigo){
+
 
 
         if($cantidad <= 0){

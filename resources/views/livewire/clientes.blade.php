@@ -91,14 +91,19 @@
                                 </td>
                                 <td>
 
-                                    {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
-                                    <button wire:click="edit({{ $cliente->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
+                                    @if ($cliente->id!=1)
+                                        {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}
+                                        <button wire:click="edit({{ $cliente->id }})" class="btn btn-primary" title="Editar"><i class="fa fa-pencil"></i></button>
 
-                                    @if ($cliente->estado == 1)
-                                        <button wire:click="estado({{ $cliente->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
-                                    @else
-                                        <button wire:click="estado({{ $cliente->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
+                                        @if ($cliente->estado == 1)
+                                            <button wire:click="estado({{ $cliente->id }})" class="btn btn-danger" title="Desactivar"><i class="fa fa-times"></i></button>
+                                        @else
+                                            <button wire:click="estado({{ $cliente->id }})" class="btn btn-success" title="Activar"><i class="fa fa-check"></i></button>
+                                        @endif
+
                                     @endif
+
+
                                 </td>
                             </tr>
                             @endforeach

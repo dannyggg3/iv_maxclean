@@ -23,7 +23,8 @@ class SucursalesModel extends Model
         'email',
         'devolucion',
         'estado',
-        'compra'
+        'compra',
+        'nota_venta'
     ];
 
     // Si no estás utilizando campos timestamp (created_at, updated_at) en tu tabla, añade esto

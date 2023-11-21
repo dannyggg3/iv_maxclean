@@ -274,8 +274,8 @@
                     <span class="nav-text">Ventas</span>
                     </a>
                     <ul aria-expanded="false">
-                        <li><a href="task.html">Lista de ventas</a></li>
-                        <li><a href="task-summary.html">Nueva venta</a></li>
+                        <li><a href="/lista-ventas">Lista de ventas</a></li>
+                        <li><a href="/nueva-venta">Nueva venta</a></li>
 
                     </ul>
                 </li>
@@ -406,7 +406,7 @@
     ***********************************-->
     <div class="footer out-footer">
         <div class="copyright">
-           <p>Copyright © Developed by <a href="https://dexignzone.com/" target="_blank">DexignZone</a> 2023</p>
+           <p>MAXCLEAN 2023</p>
         </div>
     </div>
     <!--**********************************

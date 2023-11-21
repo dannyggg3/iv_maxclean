@@ -3,7 +3,6 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-USE App\Http\Livewire\Categorias;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,8 +25,6 @@ Route::get('/', function () {
     }
 });
 
-
-
 //rura controlador DE LIVEWIRE
 Route::view('/categorias', 'livewire.secciones.categorias')->name('categorias');
 Route::view('/clientes', 'livewire.secciones.clientes')->name('clientes');
@@ -40,6 +37,7 @@ Route::view('/nuevo-producto', 'livewire.secciones.nuevo-producto')->name('nuevo
 Route::view('/lista-producto', 'livewire.secciones.lista-producto')->name('lista-producto');
 Route::view('/nueva-compra', 'livewire.secciones.nueva-compra')->name('nueva-compra');
 Route::view('/lista-compras', 'livewire.secciones.lista-compras')->name('lista-compras');
-
+Route::view('/nueva-venta', 'livewire.secciones.nueva-venta')->name('nueva-venta');
+Route::view('/lista-ventas', 'livewire.secciones.lista-ventas')->name('lista-ventas');
 Route::view('login','livewire.home');
 
