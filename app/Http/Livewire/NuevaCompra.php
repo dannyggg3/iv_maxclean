@@ -18,18 +18,18 @@ class NuevaCompra extends Component
     use WithFileUploads;
 
     public  $referencia,
-            $fecha ,
-            $nota,
-            $estados_cv_id,
-            $proveedores_id,
-            $total,
-            $iva,
-            $documento,
-            $pagada,
-            $recibida,
-            $documento_adjunto,
-            $documento_cargado,
-            $sucursales_id;
+        $fecha,
+        $nota,
+        $estados_cv_id,
+        $proveedores_id,
+        $total,
+        $iva,
+        $documento,
+        $pagada,
+        $recibida,
+        $documento_adjunto,
+        $documento_cargado,
+        $sucursales_id;
 
     public $compraId;
 
@@ -45,10 +45,10 @@ class NuevaCompra extends Component
     public $results = [];
 
     //modal agergar
-   public $nombreAgrega,  $cantidadAgrega, $decuentoAgrega, $costoAgrega, $tieneIvaAgrega;
+    public $nombreAgrega,  $cantidadAgrega, $decuentoAgrega, $costoAgrega, $tieneIvaAgrega;
 
-   //totales
-    public $totalCompra = 0, $totalIva = 0, $totalDescuento = 0, $totalItems=0, $totalCantidad=0;
+    //totales
+    public $totalCompra = 0, $totalIva = 0, $totalDescuento = 0, $totalItems = 0, $totalCantidad = 0;
 
     //editar detalle
     public $editarDetalleActive = false;
@@ -62,9 +62,9 @@ class NuevaCompra extends Component
     public function updatedSearch($value)
     {
 
-        if(strlen($value) > 2){ // Considerar la búsqueda cuando hay más de 2 caracteres.
+        if (strlen($value) > 2) { // Considerar la búsqueda cuando hay más de 2 caracteres.
             //si existe el caracter "-" separar la busqueda
-            if(strpos($value, '-') !== false){
+            if (strpos($value, '-') !== false) {
                 $codigo = explode('-', $value);
                 $this->search = $codigo[0];
                 //limpiar espacios
@@ -73,16 +73,16 @@ class NuevaCompra extends Component
 
             //buscar en la base de datos que no esten en la tabla detalle
             $this->results = ProductosModel::where('estado', 1)
-                                ->where('tipo_producto_id', 1)
-                                ->where('nombre', 'like', '%' . $this->search . '%')
-                                ->orWhere('codigo', 'like', '%' . $this->search . '%')
-                                ->take(5) // Limitar los resultados a 5
-                                ->get();
+                ->where('tipo_producto_id', 1)
+                ->where('nombre', 'like', '%' . $this->search . '%')
+                ->orWhere('codigo', 'like', '%' . $this->search . '%')
+                ->take(5) // Limitar los resultados a 5
+                ->get();
 
 
 
             //si solo hay un resultado
-            if(count($this->results) == 1){
+            if (count($this->results) == 1) {
                 $this->productDetalle = $this->results[0];
                 $this->nombreAgrega = $this->productDetalle->nombre;
                 $this->cantidadAgrega = 1;
@@ -90,18 +90,18 @@ class NuevaCompra extends Component
                 $this->costoAgrega = $this->productDetalle->costo;
                 $this->tieneIvaAgrega = $this->productDetalle->tiene_iva;
 
-                $ban=false;
+                $ban = false;
 
                 //buscar si existe en el detalle
                 foreach ($this->detalleCompra as $key => $value) {
-                    if($value['codigo'] == $this->productDetalle->codigo){
-                        $ban=true;
-                        $this->editCantidad($value['cantidad']+1, $this->productDetalle->codigo);
+                    if ($value['codigo'] == $this->productDetalle->codigo) {
+                        $ban = true;
+                        $this->editCantidad($value['cantidad'] + 1, $this->productDetalle->codigo);
                         $this->search = '';
                     }
                 }
 
-                if($ban == false){
+                if ($ban == false) {
                     $this->editarDetalleActive = false;
                     $this->openModal();
                 }
@@ -112,13 +112,16 @@ class NuevaCompra extends Component
     }
 
 
-    public function  mount(){
+    public function  mount()
+    {
+
+        date_default_timezone_set('America/Guayaquil');
 
         $this->productDetalle = new ProductosModel();
-        $this->productDetalle->catidad=1;
-        $this->productDetalle->costo=0;
-        $this->productDetalle->precio=0;
-        $this->productDetalle->nombre='';
+        $this->productDetalle->catidad = 1;
+        $this->productDetalle->costo = 0;
+        $this->productDetalle->precio = 0;
+        $this->productDetalle->nombre = '';
 
         $this->fecha = date('Y-m-d');
 
@@ -126,34 +129,33 @@ class NuevaCompra extends Component
         $this->proveedores = ProveedorModel::where('estado', 1)->get();
         $this->sucursales = SucursalesModel::where('estado', 1)->get();
 
-        if(isset($_GET['compraId'])){
+        if (isset($_GET['compraId'])) {
             $this->compraId = $_GET['compraId'];
             $this->cargarCompra($this->compraId);
         }
-
     }
 
 
-    public function cargarCompra($id){
+    public function cargarCompra($id)
+    {
 
         $this->emit('loading');
 
         $compra = ComprasModel::where('id', $id)->first();
 
-        if(!$compra){
+        if (!$compra) {
             $this->emit('doneLoading');
-            session()->flash('message','La compra no existe');
-
+            session()->flash('message', 'La compra no existe');
         }
 
         $this->referencia = $compra->referencia;
 
-        $fecha= explode(' ', $compra->fecha);
+        $fecha = explode(' ', $compra->fecha);
 
         $this->fecha = $fecha[0];
 
         $this->nota = $compra->nota;
-        $this->estados_cv_id = $compra->estados_cv_id ? $compra->estados_cv_id : 1 ;
+        $this->estados_cv_id = $compra->estados_cv_id ? $compra->estados_cv_id : 1;
         $this->proveedores_id = $compra->proveedores_id;
         $this->total = $compra->total;
         $this->iva = $compra->iva;
@@ -163,12 +165,12 @@ class NuevaCompra extends Component
         $this->documento_adjunto = $compra->documento_adjunto;
         $this->sucursales_id = $compra->sucursales_id;
 
-        $detalle= ComprasDetalleModel::with('producto')->where('compras_id', $id)->get();
+        $detalle = ComprasDetalleModel::with('producto')->where('compras_id', $id)->get();
 
         //llenar detalle
 
         foreach ($detalle as $key => $value) {
-            $detalle=array(
+            $detalle = array(
                 'nombre' => $value->producto->nombre,
                 'codigo' => $value->producto->codigo,
                 'costo' => $value->costo,
@@ -189,7 +191,6 @@ class NuevaCompra extends Component
         $this->emit('doneLoading');
 
         $this->calcularTotales();
-
     }
 
 
@@ -197,8 +198,6 @@ class NuevaCompra extends Component
     {
         // $this->emit('table');
         $this->emit('openModal');
-
-
     }
 
     public function closeModal()
@@ -209,59 +208,57 @@ class NuevaCompra extends Component
 
     public function render()
     {
-          //varifica si esta logueado
-          if(Auth::check()){
-              //optiene el usuario logueado
-              $user = Auth::user();
+        //varifica si esta logueado
+        if (Auth::check()) {
+            //optiene el usuario logueado
+            $user = Auth::user();
 
-              return view('livewire.nueva-compra');
-
-          }else{
-              return redirect()->to('/login');
-          }
-
+            return view('livewire.nueva-compra');
+        } else {
+            return redirect()->to('/login');
+        }
     }
 
 
 
-    public function agregarDetalle(){
+    public function agregarDetalle()
+    {
         //iva
         $iva = 0;
-        $total=0;
+        $total = 0;
 
 
-        if($this->productDetalle->id == null){
-            session()->flash('messageError','Debe seleccionar un producto');
+        if ($this->productDetalle->id == null) {
+            session()->flash('messageError', 'Debe seleccionar un producto');
             return;
         }
 
-        if($this->cantidadAgrega <= 0){
-            session()->flash('messageError','La cantidad debe ser mayor a 0');
+        if ($this->cantidadAgrega <= 0) {
+            session()->flash('messageError', 'La cantidad debe ser mayor a 0');
             return;
         }
 
-        if($this->costoAgrega < 0){
-            session()->flash('messageError','El costo debe ser mayor o igual a 0');
+        if ($this->costoAgrega < 0) {
+            session()->flash('messageError', 'El costo debe ser mayor o igual a 0');
             return;
         }
 
-        $base= number_format($this->costoAgrega * $this->cantidadAgrega, 2, '.', '');
+        $base = number_format($this->costoAgrega * $this->cantidadAgrega, 2, '.', '');
 
-         //descuento
-         $descuento = number_format( $this->decuentoAgrega * $this->cantidadAgrega, 2, '.', '');
+        //descuento
+        $descuento = number_format($this->decuentoAgrega * $this->cantidadAgrega, 2, '.', '');
 
-         if($descuento > $base){
+        if ($descuento > $base) {
 
-            session()->flash('messageError','El descuento no puede ser mayor al costo');
+            session()->flash('messageError', 'El descuento no puede ser mayor al costo');
             return;
-
-         }
+        }
 
         //descuento
         $base = $base - $descuento;
 
 
-        if($this->tieneIvaAgrega == 1){
+        if ($this->tieneIvaAgrega == 1) {
             $iva = number_format($base * 0.12, 2, '.', '');
         }
 
@@ -269,7 +266,7 @@ class NuevaCompra extends Component
 
         //total
         $total = ($base) + $iva;
-        $detalle=array(
+        $detalle = array(
             'nombre' => $this->nombreAgrega,
             'codigo' => $this->productDetalle->codigo,
             'costo' => $this->costoAgrega,
@@ -284,11 +281,11 @@ class NuevaCompra extends Component
             'tiene_iva' => $this->tieneIvaAgrega
         );
 
-        if($this->editarDetalleActive == true){
+        if ($this->editarDetalleActive == true) {
 
             foreach ($this->detalleCompra as $key => $value) {
 
-                if($value['codigo'] == $this->productDetalle->codigo){
+                if ($value['codigo'] == $this->productDetalle->codigo) {
                     //reemplazar de un objeto
                     $this->detalleCompra[$key]['nombre'] = $this->nombreAgrega;
                     $this->detalleCompra[$key]['costo'] = $this->costoAgrega;
@@ -300,7 +297,7 @@ class NuevaCompra extends Component
                 }
             }
             $this->editarDetalleActive = false;
-        }else{
+        } else {
             //agregar al array
             $this->detalleCompra[] = $detalle;
         }
@@ -309,58 +306,59 @@ class NuevaCompra extends Component
         $this->search = '';
         $this->closeModal();
         $this->calcularTotales();
-
     }
 
-    public function editCantidad( $cantidad,$codigo){
+    public function editCantidad($cantidad, $codigo)
+    {
 
 
 
-        if($cantidad <= 0){
+        if ($cantidad <= 0) {
             $cantidad = 1;
         }
 
-            foreach ($this->detalleCompra as $key => $value) {
-                if($value['codigo'] == $codigo){
-                    //reemplazar de un objeto
-                    $this->detalleCompra[$key]['cantidad'] = $cantidad;
-                    //iva
-                    $iva = 0;
-                    $total=0;
+        foreach ($this->detalleCompra as $key => $value) {
+            if ($value['codigo'] == $codigo) {
+                //reemplazar de un objeto
+                $this->detalleCompra[$key]['cantidad'] = $cantidad;
+                //iva
+                $iva = 0;
+                $total = 0;
 
-                    $base= number_format($this->detalleCompra[$key]['costo'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+                $base = number_format($this->detalleCompra[$key]['costo'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
 
-                    //descuento
-                    $descuento = number_format( $this->detalleCompra[$key]['descuento'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+                //descuento
+                $descuento = number_format($this->detalleCompra[$key]['descuento'] * $this->detalleCompra[$key]['cantidad'], 2, '.', '');
 
-                    if($descuento > $base){
-                        session()->flash('messageError','El descuento no puede ser mayor al costo');
-                        return;
-                    }
-
-                    //descuento
-                    $base = $base - $descuento;
-
-                    if($this->detalleCompra[$key]['tiene_iva'] == 1){
-                        $iva = number_format($base * 0.12, 2, '.', '');
-                    }
-                    //total
-                    $total = $base + $iva;
-                    $this->detalleCompra[$key]['total'] = $total;
-                    $this->detalleCompra[$key]['iva'] = $iva;
+                if ($descuento > $base) {
+                    session()->flash('messageError', 'El descuento no puede ser mayor al costo');
+                    return;
                 }
-            }
 
-            $this->calcularTotales();
+                //descuento
+                $base = $base - $descuento;
+
+                if ($this->detalleCompra[$key]['tiene_iva'] == 1) {
+                    $iva = number_format($base * 0.12, 2, '.', '');
+                }
+                //total
+                $total = $base + $iva;
+                $this->detalleCompra[$key]['total'] = $total;
+                $this->detalleCompra[$key]['iva'] = $iva;
+            }
+        }
+
+        $this->calcularTotales();
     }
 
-    public function calcularTotales(){
+    public function calcularTotales()
+    {
 
-        $this->totalCompra=0;
-        $this->totalIva=0;
-        $this->totalDescuento=0;
-        $this->totalItems=0;
-        $this->totalCantidad=0;
+        $this->totalCompra = 0;
+        $this->totalIva = 0;
+        $this->totalDescuento = 0;
+        $this->totalItems = 0;
+        $this->totalCantidad = 0;
 
         foreach ($this->detalleCompra as $key => $value) {
             $this->totalCompra += $value['total'];
@@ -371,10 +369,11 @@ class NuevaCompra extends Component
         }
     }
 
-    public function deleteDetalle($codigo){
+    public function deleteDetalle($codigo)
+    {
 
         foreach ($this->detalleCompra as $key => $value) {
-            if($value['codigo'] == $codigo){
+            if ($value['codigo'] == $codigo) {
                 unset($this->detalleCompra[$key]);
             }
         }
@@ -382,33 +381,35 @@ class NuevaCompra extends Component
         $this->calcularTotales();
     }
 
-    public function editarDetalle($codigo){
+    public function editarDetalle($codigo)
+    {
 
 
 
-            $this->emit('loading');
+        $this->emit('loading');
 
-            foreach ($this->detalleCompra as $key => $value) {
-                if($value['codigo'] == $codigo){
-                    $this->editarDetalleActive = true;
-                    $this->nombreAgrega = $this->detalleCompra[$key]['nombre'];
-                    $this->cantidadAgrega = $this->detalleCompra[$key]['cantidad'];
-                    $this->decuentoAgrega = number_format( $this->detalleCompra[$key]['descuento'] / $this->detalleCompra[$key]['cantidad'], 2, '.', '');
-                    $this->costoAgrega = $this->detalleCompra[$key]['costo'];
-                    $this->tieneIvaAgrega = $this->detalleCompra[$key]['tiene_iva'];
-                    $this->productDetalle= ProductosModel::where('codigo', $codigo)->first();
-                    $this->openModal();
-                    $this->emit('doneLoading');
-                }
+        foreach ($this->detalleCompra as $key => $value) {
+            if ($value['codigo'] == $codigo) {
+                $this->editarDetalleActive = true;
+                $this->nombreAgrega = $this->detalleCompra[$key]['nombre'];
+                $this->cantidadAgrega = $this->detalleCompra[$key]['cantidad'];
+                $this->decuentoAgrega = number_format($this->detalleCompra[$key]['descuento'] / $this->detalleCompra[$key]['cantidad'], 2, '.', '');
+                $this->costoAgrega = $this->detalleCompra[$key]['costo'];
+                $this->tieneIvaAgrega = $this->detalleCompra[$key]['tiene_iva'];
+                $this->productDetalle = ProductosModel::where('codigo', $codigo)->first();
+                $this->openModal();
+                $this->emit('doneLoading');
             }
-            $this->emit('doneLoading');
+        }
+        $this->emit('doneLoading');
     }
 
-    public function guardar(){
+    public function guardar()
+    {
 
 
-        if(count($this->detalleCompra) == 0){
-            session()->flash('message','Debe agregar al menos un producto');
+        if (count($this->detalleCompra) == 0) {
+            session()->flash('message', 'Debe agregar al menos un producto');
             return;
         }
 
@@ -425,21 +426,21 @@ class NuevaCompra extends Component
 
         $this->emit('loading');
 
-        if($this->documento_cargado){
+        if ($this->documento_cargado) {
             $this->documento_cargado->store('compras', 'public');
             $this->documento_adjunto = $this->documento_cargado->hashName();
-        }else{
+        } else {
             $this->documento_adjunto = '';
         }
 
         //guardar
 
         //agregar hora a la fecha
-        $this->fecha = $this->fecha.' '.date('H:i:s');
+        $this->fecha = $this->fecha . ' ' . date('H:i:s');
 
 
         $compra = ComprasModel::create([
-            'referencia' => $this->referencia? $this->referencia : '',
+            'referencia' => $this->referencia ? $this->referencia : '',
             'fecha' => $this->fecha,
             'estados_cv_id' => $this->estados_cv_id ? $this->estados_cv_id : 1,
             'proveedores_id' => $this->proveedores_id,
@@ -448,10 +449,10 @@ class NuevaCompra extends Component
             'documento' => $this->documento,
             'pagada' => $this->pagada,
             'recibida' => $this->recibida,
-            'descuento' => $this->totalDescuento? $this->totalDescuento : 0,
-            'documento_adjunto' => $this->documento_adjunto? $this->documento_adjunto : '',
+            'descuento' => $this->totalDescuento ? $this->totalDescuento : 0,
+            'documento_adjunto' => $this->documento_adjunto ? $this->documento_adjunto : '',
             'sucursales_id' => $this->sucursales_id,
-            'nota' => $this->nota? $this->nota : '',
+            'nota' => $this->nota ? $this->nota : '',
         ]);
 
         foreach ($this->detalleCompra as $key => $value) {
@@ -469,19 +470,19 @@ class NuevaCompra extends Component
         }
 
         //actualizar numero de compra
-        $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+        $sucrsal = SucursalesModel::where('id', $this->sucursales_id)->first();
         $sucrsal->compra = $sucrsal->compra + 1;
         $sucrsal->save();
 
         //aumentar stock en la sucursal
         foreach ($this->detalleCompra as $key => $value) {
             $productoSucursal = ProductoSucursalModel::where('productos_id', $value['productos_id'])
-                                                        ->where('sucursales_id', $this->sucursales_id)
-                                                        ->first();
-            if($productoSucursal){
+                ->where('sucursales_id', $this->sucursales_id)
+                ->first();
+            if ($productoSucursal) {
                 $productoSucursal->cantidad = $productoSucursal->cantidad + $value['cantidad'];
                 $productoSucursal->save();
-            }else{
+            } else {
                 $productoSucursal = ProductoSucursalModel::create([
                     'productos_id' => $value['productos_id'],
                     'cantidad' => $value['cantidad'],
@@ -492,9 +493,8 @@ class NuevaCompra extends Component
         }
 
         $this->emit('doneLoading');
-        session()->flash('message','Compra guardada correctamente');
+        session()->flash('message', 'Compra guardada correctamente');
         $this->limpiarTodo();
-
     }
 
     //update sucrusal_id
@@ -505,19 +505,19 @@ class NuevaCompra extends Component
 
         $this->sucursales_id = $value;
 
-        if($this->compraId == null){
-            $sucrsal= SucursalesModel::where('id', $this->sucursales_id)->first();
+        if ($this->compraId == null) {
+            $sucrsal = SucursalesModel::where('id', $this->sucursales_id)->first();
             //agregar 0 a la izquierda
             $sucrsal->compra = str_pad($sucrsal->compra, 9, "0", STR_PAD_LEFT);
 
-            $this->documento = $sucrsal->establecimiento.'-'.$sucrsal->punto_emision.'-'.$sucrsal->compra;
-
+            $this->documento = $sucrsal->establecimiento . '-' . $sucrsal->punto_emision . '-' . $sucrsal->compra;
         }
         $this->emit('doneLoading');
     }
 
     //limpiar todo
-    public function limpiarTodo(){
+    public function limpiarTodo()
+    {
 
         $this->emit('loading');
 
@@ -536,10 +536,10 @@ class NuevaCompra extends Component
         $this->sucursales_id = '';
         $this->detalleCompra = [];
         $this->productDetalle = new ProductosModel();
-        $this->productDetalle->catidad=1;
-        $this->productDetalle->costo=0;
-        $this->productDetalle->precio=0;
-        $this->productDetalle->nombre='';
+        $this->productDetalle->catidad = 1;
+        $this->productDetalle->costo = 0;
+        $this->productDetalle->precio = 0;
+        $this->productDetalle->nombre = '';
         $this->search = '';
         $this->results = [];
         $this->nombreAgrega = '';
@@ -555,5 +555,4 @@ class NuevaCompra extends Component
         $this->editarDetalleActive = false;
         $this->emit('doneLoading');
     }
-
 }

@@ -61,7 +61,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -80,12 +80,38 @@ let dataSet = [
 		},
 
     });
+
+    var table = $('#informe-productos').DataTable({
+		//dom: 'Bfrtip',
+		'dom': 'ZBfrltip',
+		buttons: [
+
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
+              className: 'btn btn-sm border-0'
+			}
+        ],
+		searching: false,
+		pageLength:20,
+		select: false,
+        lengthChange: false,
+        //ordenar
+        order: [[ 0, "desc" ]],
+		language: {
+			paginate: {
+				next: '<i class="fa-solid fa-angle-right"></i>',
+				previous: '<i class="fa-solid fa-angle-left"></i>'
+			}
+
+		},
+
+    });
+
 	var table = $('#contacts-tbl').DataTable({
 		//dom: 'Bfrtip',
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			},
 
@@ -110,7 +136,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -132,7 +158,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -157,7 +183,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -178,7 +204,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -200,7 +226,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -224,7 +250,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -246,7 +272,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -268,7 +294,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -290,7 +316,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],
@@ -312,7 +338,7 @@ let dataSet = [
 		'dom': 'ZBfrltip',
 		buttons: [
 
-			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Export Report',
+			{ extend: 'excel', text: '<i class="fa-solid fa-file-excel"></i> Exportar reporte',
               className: 'btn btn-sm border-0'
 			}
         ],

@@ -19,6 +19,9 @@ class Tablero extends Component
     public function mount()
     {
 
+        //fecha de ecuador
+        date_default_timezone_set('America/Guayaquil');
+
         //suma del total de ventas del año actual
         $totalVentas = VentasModel::where('estados_cv_id', '<>', 5)->whereYear('fecha', date('Y'))->sum('total');
 
@@ -32,6 +35,7 @@ class Tablero extends Component
         //ventas del dia
         $ventasDelDia = VentasModel::with('estadoCv', 'tipoVenta', 'cliente')->where('estados_cv_id', '<>', 5)->whereDate('fecha', date('Y-m-d'))
             ->orderBy('id', 'desc')->get();
+
 
         $this->totalVentas = $totalVentas;
         $this->totalCompras = $totalCompras;

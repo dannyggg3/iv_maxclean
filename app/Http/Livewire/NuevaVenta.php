@@ -87,6 +87,8 @@ class NuevaVenta extends Component
     public function  mount()
     {
 
+        date_default_timezone_set('America/Guayaquil');
+
         $this->productDetalle = new ProductosModel();
         $this->productDetalle->catidad = 1;
         $this->productDetalle->costo = 0;

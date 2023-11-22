@@ -18,10 +18,9 @@ use Illuminate\Support\Facades\Auth;
 
 //si no esta registrado redireccionar a la pagina de login
 Route::get('/', function () {
-    if(Auth::check()){
+    if (Auth::check()) {
         return redirect()->to('/tablero');
-
-    }else{
+    } else {
         return redirect()->to('/login');
     }
 });
@@ -42,5 +41,6 @@ Route::view('/nueva-venta', 'livewire.secciones.nueva-venta')->name('nueva-venta
 Route::view('/lista-ventas', 'livewire.secciones.lista-ventas')->name('lista-ventas');
 Route::view('/tablero', 'livewire.secciones.tablero')->name('tablero');
 Route::view('/recibo', 'livewire.secciones.recibo')->name('recibo');
-Route::view('login','livewire.home');
-
+Route::view('/reporte-productos', 'livewire.secciones.reporte-productos')->name('reporte-productos');
+Route::view('/reporte-stock-alerta', 'livewire.secciones.reporte-stock-alerta')->name('reporte-stock-alerta');
+Route::view('login', 'livewire.home');
