@@ -343,6 +343,28 @@
                         </ul>
                     </li>
 
+
+                    <li><a class="has-arrow " href="/productos" aria-expanded="false">
+                            <div class="menu-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 10H15" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M5 10L8 7" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M5 10L8 13" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+
+                            </div>
+                            <span class="nav-text">Devoluciones</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="/lista-devoluciones-compras">Compra</a></li>
+                            <li><a href="/lista-compra">venta</a></li>
+                        </ul>
+                    </li>
+
                     <li><a class="has-arrow " href="/productos" aria-expanded="false">
                             <div class="menu-icon">
                                 <svg width="22" height="22" viewbox="0 0 22 22" fill="none"

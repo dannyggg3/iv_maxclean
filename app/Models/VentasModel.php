@@ -28,6 +28,7 @@ class VentasModel extends Model
         'users_id',
         'numero_autorizacion',
         'nota',
+        'descargada'
     ];
 
     public $timestamps = false;
