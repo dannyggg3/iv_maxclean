@@ -21,7 +21,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'rol_id'
+        'rol_id',
+        'estado',
+        'sucursales_id',
+        'clave'
     ];
 
     /**
@@ -42,4 +45,15 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    public function rol()
+    {
+        return $this->belongsTo(RolModel::class, 'rol_id');
+    }
+
+    public function sucursal()
+    {
+        return $this->belongsTo(SucursalesModel::class, 'sucursales_id');
+    }
 }

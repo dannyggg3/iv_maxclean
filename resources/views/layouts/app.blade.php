@@ -454,30 +454,39 @@
                             <div class="menu-icon">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M2.5 18.3333V1.66666H17.5V18.3333" stroke="#888888"
+                                    <circle cx="5" cy="5" r="2" stroke="#888888"
                                         stroke-linecap="round" stroke-linejoin="round" />
-                                    <path d="M2.5 5H17.5" stroke="#888888" stroke-linecap="round"
+                                    <circle cx="15" cy="5" r="2" stroke="#888888"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <circle cx="10" cy="15" r="2" stroke="#888888"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M5 5L10 15" stroke="#888888" stroke-linecap="round"
                                         stroke-linejoin="round" />
-                                    <path d="M6.66666 5V18.3333" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M13.3333 5V18.3333" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M6.66666 8.33333H10" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M6.66666 11.6667H10" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M6.66666 15H10" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M11.6667 15H13.3333" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M11.6667 11.6667H13.3333" stroke="#888888" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M11.6667 8.33333H13.3333" stroke="#888888" stroke-linecap="round"
+                                    <path d="M15 5L10 15" stroke="#888888" stroke-linecap="round"
                                         stroke-linejoin="round" />
                                 </svg>
 
+
                             </div>
                             <span class="nav-text">Sucursales</span>
+                        </a>
+                    </li>
+
+                    <li><a href="/usuarios" class="" aria-expanded="false">
+                            <div class="menu-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M10 11C12.7614 11 15 8.76142 15 6C15 3.23858 12.7614 1 10 1C7.23858 1 5 3.23858 5 6C5 8.76142 7.23858 11 10 11Z"
+                                        stroke="#888888" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M1 19C1 14.0294 5.02944 10 10 10C14.9706 10 19 14.0294 19 19"
+                                        stroke="#888888" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+
+
+
+                            </div>
+                            <span class="nav-text">Usuarios</span>
                         </a>
                     </li>
 

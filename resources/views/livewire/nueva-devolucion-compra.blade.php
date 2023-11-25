@@ -1,6 +1,6 @@
 <section class="forms">
 
-    <div wire:loading.flex class="loading-overlay" wire:target="openModal">
+    <div wire:loading.flex class="loading-overlay" wire:target="guardar">
         <div class="spinner"></div>
     </div>
 
@@ -29,9 +29,6 @@
                                             {{ session('messageError') }}
                                         </div>
                                     @endif
-
-
-
 
 
                                     <div class="col-md-4 mt-3">

@@ -98,7 +98,7 @@
                                     <td>{{ $devolucionCompra->usuario->name }}</td>
 
                                     <td>
-                                        <a href="/nueva-compra?compraId={{ $devolucionCompra->id }}"
+                                        <a href="/nueva-devolucion-compra?devolucionCompraId={{ $devolucionCompra->id }}"
                                             class="btn btn-primary" title="Editar"><i class="fa fa-eye"></i>
                                         </a>
                                         {{-- BOTONES CON ICONOS PARA ACTIALIZAR Y ACTIVAR O DESACTIVAR --}}

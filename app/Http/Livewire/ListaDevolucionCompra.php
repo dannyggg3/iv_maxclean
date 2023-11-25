@@ -4,8 +4,6 @@ namespace App\Http\Livewire;
 
 use Livewire\Component;
 use App\Models\DevolucionCompraModel;
-use App\Models\DevolucionCompraDetalleModel;
-use App\Models\ProductoSucursalModel;
 use Illuminate\Support\Facades\Auth;
 
 
