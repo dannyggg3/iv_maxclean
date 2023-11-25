@@ -23,7 +23,8 @@ class DevolucionCompraModel extends Model
         'total',
         'nota',
         'fecha',
-        'estado'
+        'estado',
+        'referencia'
     ];
 
     // Relaciones

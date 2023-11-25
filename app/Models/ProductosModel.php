@@ -29,8 +29,8 @@ class ProductosModel extends Model
         'iva_incluido'
     ];
 
-      // Si no estás usando las columnas 'created_at' y 'updated_at', deshabilítalas
-      public $timestamps = false;
+    // Si no estás usando las columnas 'created_at' y 'updated_at', deshabilítalas
+    public $timestamps = false;
 
     public function categoria()
     {
@@ -56,5 +56,10 @@ class ProductosModel extends Model
     {
         return $this->belongsToMany(SucursalesModel::class, 'producto_sucursal', 'productos_id', 'sucursales_id')
             ->withPivot('lote', 'fecha', 'cantidad', 'costo');
+    }
+
+    public function sucursalSola()
+    {
+        return $this->belongsToMany(SucursalesModel::class, 'producto_sucursal', 'productos_id', 'sucursales_id');
     }
 }
