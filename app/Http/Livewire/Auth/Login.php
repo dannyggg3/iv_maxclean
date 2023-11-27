@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Livewire\Auth;
+
 use Illuminate\Support\Facades\Auth;
 
 use Livewire\Component;
@@ -17,8 +18,8 @@ class Login extends Component
             'password' => 'required',
         ]);
 
-        if (!Auth::attempt(['email' => $this->email, 'password' => $this->password])) {
-            $this->addError('auth', 'Las credenciales proporcionadas no son correctas.');
+        if (!Auth::attempt(['email' => $this->email, 'password' => $this->password, 'estado' => 1])) {
+            $this->addError('auth', 'Las credenciales proporcionadas no son correctas o el usuario esta inactivo.');
             return;
         }
 

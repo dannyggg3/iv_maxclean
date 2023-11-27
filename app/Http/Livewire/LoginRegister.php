@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Livewire;
+
 use Hash;
 use Livewire\Component;
 use App\Models\User;
@@ -17,7 +18,8 @@ class LoginRegister extends Component
         return view('livewire.login-register');
     }
 
-    private function resetInputFields(){
+    private function resetInputFields()
+    {
         $this->name = '';
         $this->email = '';
         $this->password = '';
@@ -30,14 +32,14 @@ class LoginRegister extends Component
             'password' => 'required',
         ]);
 
-        if(Auth::attempt(array('email' => $this->email, 'password' => $this->password))){
-                session()->flash('message', "Bienvenido.");
-                //guardar usuario registrado en variable de sesion
-                $this->users = Auth::user();
-                //redireccionar a la pagina de inicio
-                return redirect()->to('/tablero');
-        }else{
-            session()->flash('error', 'Error de clave o usuario.');
+        if (Auth::attempt(array('email' => $this->email, 'password' => $this->password, 'estado' => 1))) {
+            session()->flash('message', "Bienvenido.");
+            //guardar usuario registrado en variable de sesion
+            $this->users = Auth::user();
+            //redireccionar a la pagina de inicio
+            return redirect()->to('/tablero');
+        } else {
+            session()->flash('error', 'Error de clave o usuario, o usuario inactivo.');
         }
     }
 

@@ -261,7 +261,7 @@ class NuevaDevolucion extends Component
         $base = number_format($this->costoAgrega * $this->cantidadAgrega, 2, '.', '');
 
         //descuento
-        $descuento = number_format($this->decuentoAgrega * $this->cantidadAgrega, 2, '.', '');
+        $descuento = 0;
 
         if ($descuento > $base) {
 
@@ -417,6 +417,14 @@ class NuevaDevolucion extends Component
             $ps->cantidad = $ps->cantidad + $cantidad;
             $ps->save();
         }
+
+        //actualizar el numero de devolucion
+        $sucrsal = SucursalesModel::where('id', $this->sucursal_id)->first();
+        $sucrsal->devolucion = $sucrsal->devolucion + 1;
+        $sucrsal->save();
+
+
+
         session()->flash('message', 'Devolucion de venta creada correctamente.');
         $this->limpiarTodo();
     }

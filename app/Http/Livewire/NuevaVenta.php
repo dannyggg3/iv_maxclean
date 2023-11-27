@@ -555,6 +555,7 @@ class NuevaVenta extends Component
     public function limpiarTodo()
     {
 
+        date_default_timezone_set('America/Guayaquil');
 
         $this->emit('loading');
 
