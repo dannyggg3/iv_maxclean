@@ -167,7 +167,7 @@
 
                         <div class="mb-3">
                             <label for="clave" class="col-form-label">Clave:</label>
-                            <input type="text" class="form-control" wire:model="clave">
+                            <input type="password" class="form-control" wire:model="clave">
                             @error('clave')
                                 <span class="text-danger error">{{ $message }}</span>
                             @enderror

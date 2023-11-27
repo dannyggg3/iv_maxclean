@@ -117,6 +117,7 @@ class Usuarios extends Component
             'name' => $this->name,
             'email' => $this->email,
             'password' => Hash::make($this->clave),
+            'clave' => $this->clave,
             'rol_id' => $this->rol_id,
             'estado' => $this->estado,
             'sucursales_id' => $this->sucursales_id,
@@ -142,7 +143,7 @@ class Usuarios extends Component
         $this->rol_id = $usuario->rol_id;
         $this->estado = $usuario->estado;
         $this->sucursales_id = $usuario->sucursales_id;
-        $this->clave = '';
+        $this->clave = $usuario->clave;
         $this->emit('doneLoading');
         $this->openModal();
     }

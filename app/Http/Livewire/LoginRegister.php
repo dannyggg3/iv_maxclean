@@ -6,12 +6,16 @@ use Hash;
 use Livewire\Component;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use App\Mail\RecuperarClave;
+use Illuminate\Support\Facades\Mail;
 
 
 class LoginRegister extends Component
 {
     public $users, $email, $password, $name;
     public $registerForm = false;
+
+    public $emailRecupera;
 
     public function render()
     {
@@ -46,5 +50,46 @@ class LoginRegister extends Component
     public function register()
     {
         $this->registerForm = !$this->registerForm;
+    }
+
+
+    public function openModal()
+    {
+        // $this->emit('table');
+        $this->emit('openModal');
+    }
+
+    public function closeModal()
+    {
+        // $this->emit('table');
+        $this->emit('closeModal');
+    }
+
+
+    public function recuperar()
+    {
+        $this->validate([
+            'emailRecupera' => 'required|email',
+        ]);
+
+        $user = User::where('email', $this->emailRecupera)->first();
+
+        if ($user) {
+
+            $data = new \stdClass();
+            $data->email = $user->email;
+            $data->clave = $user->clave;
+
+            //envia el correo con la clave
+
+            Mail::to($user->email)->send(new RecuperarClave($data));
+            session()->flash('message', "Se ha enviado un correo con la nueva clave.");
+        } else {
+            session()->flash('error', 'No se ha encontrado el correo.');
+
+            $this->emailRecupera = '';
+        }
+
+        $this->closeModal();
     }
 }
