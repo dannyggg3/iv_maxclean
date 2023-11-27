@@ -136,7 +136,7 @@
                                         @if ($ventaId == null)
                                             <input type="text" list="list-timezone" id="input-datalist"
                                                 wire:model="search" name="product_code_name" id="lims_productcodeSearch"
-                                                placeholder="Please type product code and select..."
+                                                placeholder="Por favor escriba el código del producto y seleccione..."
                                                 class="form-control ui-autocomplete-input" autocomplete="off">
                                         @endif
 
@@ -231,7 +231,8 @@
                                                     <th id="total-discount">
                                                         {{ number_format($totalDescuento, 2, '.', '') }}</th>
                                                     <th id="total-tax">{{ number_format($totalIva, 2, '.', '') }}</th>
-                                                    <th id="total">{{ number_format($totalCompra, 2, '.', '') }}</th>
+                                                    <th id="total">{{ number_format($totalCompra, 2, '.', '') }}
+                                                    </th>
                                                     <th><i class="dripicons-trash"></i></th>
                                                 </tr>
                                             </tfoot>

@@ -458,4 +458,16 @@ class NuevaDevolucion extends Component
         $this->estado = '';
         $this->referencia = '';
     }
+
+    public function deleteDetalle($codigo)
+    {
+
+        foreach ($this->detalleCompra as $key => $value) {
+            if ($value['codigo'] == $codigo) {
+                unset($this->detalleCompra[$key]);
+            }
+        }
+
+        $this->calcularTotales();
+    }
 }

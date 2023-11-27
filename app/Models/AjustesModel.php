@@ -34,4 +34,10 @@ class AjustesModel extends Model
     {
         return $this->belongsTo(SucursalesModel::class, 'sucursal_id');
     }
+
+    // Relación con la tabla AjustesDetalle
+    public function detalle()
+    {
+        return $this->hasMany(AjustesDetalleModel::class, 'ajuste_id');
+    }
 }

@@ -119,7 +119,7 @@
                                         @if ($devolucionCompraId == null)
                                             <input type="text" list="list-timezone" id="input-datalist"
                                                 wire:model="search" name="product_code_name" id="lims_productcodeSearch"
-                                                placeholder="Please type product code and select..."
+                                                placeholder="Por favor escriba el código del producto y seleccione..."
                                                 class="form-control ui-autocomplete-input" autocomplete="off">
                                         @endif
 
