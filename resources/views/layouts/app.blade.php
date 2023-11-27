@@ -291,6 +291,38 @@
                             <div class="menu-icon">
                                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="10" width="3" height="7" stroke="#888888"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <rect x="8" y="7" width="3" height="10" stroke="#888888"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <rect x="13" y="4" width="3" height="13" stroke="#888888"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M1 3H4" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M6 1H8" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M10 3H13" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M15 1H17" stroke="#888888" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+
+
+
+                            </div>
+                            <span class="nav-text">Ajustes de stock</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="/lista-ajustes">Lista de ajustes</a></li>
+                            <li><a href="/nuevo-ajuste">Nuevo ajuste</a></li>
+
+                        </ul>
+                    </li>
+
+                    <li><a class="has-arrow " href="/productos" aria-expanded="false">
+                            <div class="menu-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M3.33334 17.5H16.6667C17.1087 17.5 17.5326 17.3244 17.8452 17.0118C18.1577 16.6993 18.3333 16.2754 18.3333 15.8333V7.5C18.3333 7.05795 18.1577 6.63403 17.8452 6.32147C17.5326 6.0089 17.1087 5.83333 16.6667 5.83333H14.5833"
                                         stroke="#888888" stroke-linecap="round" stroke-linejoin="round" />

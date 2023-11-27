@@ -48,4 +48,6 @@ Route::view('/lista-devoluciones-compras', 'livewire.secciones.lista-devolucion-
 Route::view('/usuarios', 'livewire.secciones.usuarios')->name('usuarios');
 Route::view('/nueva-devolucion', 'livewire.secciones.nueva-devolucion')->name('nueva-devolucion');
 Route::view('/lista-devoluciones', 'livewire.secciones.lista-devoluciones')->name('lista-devoluciones');
+Route::view('/nuevo-ajuste', 'livewire.secciones.nuevo-ajuste')->name('nuevo-ajuste');
+Route::view('/lista-ajustes', 'livewire.secciones.lista-ajustes')->name('lista-ajustes');
 Route::view('login', 'livewire.home');

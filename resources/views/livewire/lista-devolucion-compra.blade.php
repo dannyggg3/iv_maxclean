@@ -59,7 +59,7 @@
 
             <div class="card-body">
                 <!-- Botón para crear nueva categoría -->
-                <a wire:click="create" href="/nueva-devolucion-compra" class="btn btn-primary">Crear Nueva Devolución de
+                <a href="/nueva-devolucion-compra" class="btn btn-primary">Crear Nueva Devolución de
                     Compra</a>
 
                 <div class="table-responsive">

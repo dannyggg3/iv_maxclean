@@ -59,7 +59,7 @@
 
             <div class="card-body">
                 <!-- Botón para crear nueva categoría -->
-                <a wire:click="create" href="/nueva-venta" class="btn btn-primary">Crear Nueva Venta</a>
+                <a href="/nueva-venta" class="btn btn-primary">Crear Nueva Venta</a>
 
                 <div class="table-responsive">
                     <!-- Tabla de categorías -->
