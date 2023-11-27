@@ -361,7 +361,7 @@
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="/lista-devoluciones-compras">Compra</a></li>
-                            <li><a href="/lista-compra">venta</a></li>
+                            <li><a href="/lista-devoluciones">venta</a></li>
                         </ul>
                     </li>
 

@@ -13,7 +13,7 @@ class Unidades extends Component
     use WithPagination;
 
     public $unidadId, $unidad, $estado, $simbolo, $buscar;
-    public $ftexto ,$fEstado;
+    public $ftexto, $fEstado;
 
     public $isOpen = false;
 
@@ -25,14 +25,14 @@ class Unidades extends Component
 
             $query = UnidadesModel::query();
 
-            if($this->ftexto!=''){
+            if ($this->ftexto != '') {
                 $query->where(function ($subquery) {
                     $subquery->where('unidad', 'like', '%' . $this->ftexto . '%')
-                             ->orWhere('simbolo', 'like', '%' . $this->ftexto . '%'); //$fEstado
+                        ->orWhere('simbolo', 'like', '%' . $this->ftexto . '%'); //$fEstado
                 });
             }
 
-            if($this->fEstado!=''){
+            if ($this->fEstado != '') {
                 $query->where('estado', $this->fEstado);
             }
 
@@ -64,7 +64,6 @@ class Unidades extends Component
         $this->emit('openModal');
 
         $this->dispatchBrowserEvent('refreshComponent', ['componentName' => '#myTable']);
-
     }
 
     public function closeModal()
@@ -92,8 +91,10 @@ class Unidades extends Component
         ]);
 
         $this->emit('doneLoading');
-        session()->flash('message',
-            $this->unidadId ? 'Unidad actualizada.' : 'Unidad creada.');
+        session()->flash(
+            'message',
+            $this->unidadId ? 'Unidad actualizada.' : 'Unidad creada.'
+        );
 
         $this->closeModal();
         $this->resetInputFields();
@@ -127,5 +128,11 @@ class Unidades extends Component
     {
         UnidadesModel::find($id)->delete();
         session()->flash('message', 'Unidad eliminada.');
+    }
+
+    public function rFiltros()
+    {
+        $this->ftexto = '';
+        $this->fEstado = '';
     }
 }

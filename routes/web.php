@@ -46,4 +46,6 @@ Route::view('/reporte-stock-alerta', 'livewire.secciones.reporte-stock-alerta')-
 Route::view('/nueva-devolucion-compra', 'livewire.secciones.nueva-devolucion-compra')->name('nueva-devolucion-compra');
 Route::view('/lista-devoluciones-compras', 'livewire.secciones.lista-devolucion-compra')->name('lista-devolucion-compra');
 Route::view('/usuarios', 'livewire.secciones.usuarios')->name('usuarios');
+Route::view('/nueva-devolucion', 'livewire.secciones.nueva-devolucion')->name('nueva-devolucion');
+Route::view('/lista-devoluciones', 'livewire.secciones.lista-devoluciones')->name('lista-devoluciones');
 Route::view('login', 'livewire.home');
