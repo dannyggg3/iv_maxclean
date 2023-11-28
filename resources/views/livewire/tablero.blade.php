@@ -88,6 +88,22 @@
             </div>
         </div>
 
+        <div class="col-12">
+            <div class="card p-2">
+
+                <div class="card-header">
+                    <h5>Compras vs Ventas</h5>
+                </div>
+
+                <div class="card-body">
+                    @livewire('chart-component')
+
+                </div>
+
+
+            </div>
+        </div>
+
         <div class="col-xl-6 active-p">
             <div class="card">
                 <div class="card-body p-0">

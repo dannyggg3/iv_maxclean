@@ -588,6 +588,9 @@
 
     <script src="tema/xhtml/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
     <script src="tema/xhtml/vendor/apexchart/apexchart.js"></script>
 
     <!-- Datatable -->
@@ -623,6 +626,9 @@
     <script src="tema/xhtml/js/deznav-init.js"></script>
     <script src="tema/xhtml/js/demo.js"></script>
     <script src="tema/xhtml/js/styleSwitcher.js"></script>
+
+
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             window.livewire.on('loading', () => {

@@ -2,12 +2,12 @@
 
 (function($) {
     /* "use strict" */
-	
+
  var dzChartlist = function(){
-	
+
 	var screenWidth = $(window).width();
 	let draw = Chart.controllers.line.__super__.draw; //draw shadow
-	
+
 	var NewCustomers = function(){
 		var options = {
 		  series: [
@@ -15,7 +15,7 @@
 				name: 'Net Profit',
 				data: [100,300, 200, 250, 200, 240, 180,230,200, 250, 300],
 				/* radius: 30,	 */
-			}, 				
+			},
 		],
 			chart: {
 			type: 'area',
@@ -30,9 +30,9 @@
 			sparkline: {
 				enabled: true
 			}
-			
+
 		},
-		
+
 		colors:['var(--primary)'],
 		dataLabels: {
 		  enabled: false,
@@ -47,7 +47,7 @@
 		  curve:'straight',
 		  colors:['var(--primary)'],
 		},
-		
+
 		grid: {
 			show:false,
 			borderColor: '#eee',
@@ -118,10 +118,10 @@
 		fill: {
 		  opacity: 0.9,
 		  colors:'var(--primary)',
-		  type: 'gradient', 
+		  type: 'gradient',
 		  gradient: {
-			colorStops:[ 
-				
+			colorStops:[
+
 				{
 				  offset: 0,
 				  color: 'var(--primary)',
@@ -138,7 +138,7 @@
 				  opacity: 0
 				}
 			  ],
-			  
+
 			}
 		},
 		tooltip: {
@@ -156,7 +156,7 @@
 
 		var chartBar1 = new ApexCharts(document.querySelector("#NewCustomers"), options);
 		chartBar1.render();
-	 
+
 	}
 	var NewExperience = function(){
 		var options = {
@@ -165,7 +165,7 @@
 				name: 'Net Profit',
 				data: [100,300, 200, 250, 200, 240, 180,230,200, 250, 300],
 				/* radius: 30,	 */
-			}, 				
+			},
 		],
 			chart: {
 			type: 'area',
@@ -180,9 +180,9 @@
 			sparkline: {
 				enabled: true
 			}
-			
+
 		},
-		
+
 		colors:['var(--primary)'],
 		dataLabels: {
 		  enabled: false,
@@ -197,7 +197,7 @@
 		  curve:'straight',
 		  colors:['#FF5E5E'],
 		},
-		
+
 		grid: {
 			show:false,
 			borderColor: '#eee',
@@ -267,10 +267,10 @@
 		fill: {
 		  opacity: 0.9,
 		  colors:'#FF5E5E',
-		  type: 'gradient', 
+		  type: 'gradient',
 		  gradient: {
-			colorStops:[ 
-				
+			colorStops:[
+
 				{
 				  offset: 0,
 				  color: '#FF5E5E',
@@ -287,7 +287,7 @@
 				  opacity: 0
 				}
 			  ],
-			  
+
 			}
 		},
 		tooltip: {
@@ -305,7 +305,7 @@
 
 		var chartBar1 = new ApexCharts(document.querySelector("#NewExperience"), options);
 		chartBar1.render();
-	 
+
 	}
 	var AllProject = function(){
 		var options = {
@@ -337,7 +337,7 @@
 						fontWeight:'500',
 						fontFamily:'Arial',
 						label: 'Compete',
-					   
+
 						formatter: function (w) {
 						  return w.globals.seriesTotals.reduce((a, b) => {
 							return a + b
@@ -359,9 +359,9 @@
         };
 		var chartBar1 = new ApexCharts(document.querySelector("#AllProject"), options);
 		chartBar1.render();
-	 
+
 	}
-	
+
 	var overiewChart = function(){
 		 var options = {
           series: [{
@@ -394,7 +394,7 @@
 			fontSize: '13px',
 			fontFamily: 'poppins',
 			 labels: {
-				  colors:'#888888', 
+				  colors:'#888888',
 			 }
 		},
         plotOptions: {
@@ -403,7 +403,7 @@
 			 borderRadius:6	,
           }
         },
-        
+
         fill: {
           //opacity: [0.1, 0.1, 1],
 		  type : 'gradient',
@@ -494,7 +494,7 @@
                 return y.toFixed(0) + " points";
               }
               return y;
-        
+
             }
           }
         }
@@ -502,7 +502,7 @@
 
         var chart = new ApexCharts(document.querySelector("#overiewChart"), options);
         chart.render();
-		
+
 		$(".mix-chart-tab .nav-link").on('click',function(){
 			var seriesType = $(this).attr('data-series');
 			var columnData = [];
@@ -518,7 +518,7 @@
 					columnData = [20, 50, 80, 52, 10, 80, 50, 30, 95, 10, 60,85];
 					areaData = [40, 25, 85, 45, 85, 25, 95, 65, 45, 45, 20,12];
 					lineData = [65, 45, 25, 65, 45, 25, 75, 35, 65, 75, 15,65];
-					
+
 					break;
 				case "year":
 					columnData = [30, 20, 80, 52, 10, 90, 50, 30, 95, 20, 60,85];
@@ -551,20 +551,20 @@
 				}
 			]);
 		})
-	 
+
 	}
 	var earningChart = function(){
-		
+
 		var chartWidth = $("#earningChart").width();
 		/* console.log(chartWidth); */
-		
+
 		var options = {
 		  series: [
 			{
 				name: 'Net Profit',
 				data: [700,650, 680, 600, 700, 610,710,620],
 				/* radius: 30,	 */
-			}, 				
+			},
 		],
 			chart: {
 			type: 'area',
@@ -580,9 +580,9 @@
 			/* sparkline: {
 				enabled: true
 			} */
-			
+
 		},
-		
+
 		colors:['var(--primary)'],
 		dataLabels: {
 		  enabled: false,
@@ -604,12 +604,12 @@
 				lines: {
 					show: true
 				}
-			},   
+			},
 			yaxis: {
 				lines: {
 					show: false
 				}
-			},  
+			},
 		},
 		yaxis: {
 			 show: true,
@@ -641,10 +641,10 @@
 		fill: {
 		  opacity: 0.5,
 		  colors:'var(--primary)',
-		  type: 'gradient', 
+		  type: 'gradient',
 		  gradient: {
-			colorStops:[ 
-				
+			colorStops:[
+
 				{
 				  offset: 0.6,
 				  color: 'var(--primary)',
@@ -661,7 +661,7 @@
 				  opacity: 0
 				}
 			  ],
-			  
+
 			}
 		},
 		tooltip: {
@@ -679,7 +679,7 @@
 
 		var chartBar1 = new ApexCharts(document.querySelector("#earningChart"), options);
 		chartBar1.render();
-		
+
 		$(".earning-chart .nav-link").on('click',function(){
 			var seriesType = $(this).attr('data-series');
 			var columnData = [];
@@ -706,7 +706,7 @@
 				}
 			]);
 		})
-	 
+
 	}
 	var projectChart = function(){
 		var options = {
@@ -738,7 +738,7 @@
 						fontWeight:'500',
 						fontFamily:'Arial',
 						label: 'Total projects',
-					   
+
 						formatter: function (w) {
 						  return w.globals.seriesTotals.reduce((a, b) => {
 							return a + b
@@ -760,7 +760,7 @@
         };
 		var chartBar1 = new ApexCharts(document.querySelector("#projectChart"), options);
 		chartBar1.render();
-	 
+
 	}
 	var handleWorldMap = function(trigger = 'load'){
 		var vmapSelector = $('#world-map');
@@ -769,8 +769,8 @@
 			vmapSelector.empty();
 			vmapSelector.removeAttr('style');
 		}
-		
-		vmapSelector.delay( 500 ).unbind().vectorMap({ 
+
+		vmapSelector.delay( 500 ).unbind().vectorMap({
 			map: 'world_en',
 			backgroundColor: 'transparent',
 			borderColor: 'rgb(239, 242, 244)',
@@ -791,33 +791,33 @@
 					+ region
 					+ '" which has the code: '
 					+ code.toUpperCase();
-		 
+
 				alert(message);
 			}
 		});
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	/* Function ============ */
 		return {
 			init:function(){
 			},
-			
-			
+
+
 			load:function(){
 				NewCustomers();
 				NewExperience();
@@ -826,26 +826,26 @@
 				earningChart();
 				projectChart();
 				handleWorldMap();
-				
+
 			},
-			
+
 			resize:function(){
 				handleWorldMap();
 				earningChart();
 			}
 		}
-	
+
 	}();
 
-	
-		
+
+
 	jQuery(window).on('load',function(){
 		setTimeout(function(){
 			dzChartlist.load();
-		}, 1000); 
-		
+		}, 1000);
+
 	});
 
-     
+
 
 })(jQuery);
