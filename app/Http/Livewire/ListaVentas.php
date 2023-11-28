@@ -36,7 +36,7 @@ class ListaVentas extends Component
 
     public $url;
     //filtros
-    public $fBusqueda, $fEstado;
+    public $fBusqueda, $fEstado, $fFecha;
 
     public $ventaAnular;
 
@@ -52,7 +52,7 @@ class ListaVentas extends Component
 
         if (Auth::check()) {
             // Creamos la consulta base que incluye las relaciones necesarias.
-            $query = VentasModel::with('estadoCv', 'sucursal', 'tipoVenta', 'pago', 'cliente');
+            $query = VentasModel::with('estadoCv', 'sucursal', 'tipoVenta', 'pago', 'cliente', 'user');
 
 
             // Aplicamos los filtros según los valores de las propiedades del componente.
@@ -76,6 +76,11 @@ class ListaVentas extends Component
                 $query->where('estados_cv_id', $this->fEstado);
             }
 
+            if ($this->fFecha !== '') {
+                //where date
+                $query->whereDate('fecha', $this->fFecha);
+            }
+
 
             //order by is desc
             $query->orderBy('id', 'desc');
@@ -97,6 +102,7 @@ class ListaVentas extends Component
     {
         $this->fBusqueda = "";
         $this->fEstado = "";
+        $this->fFecha = "";
     }
 
 

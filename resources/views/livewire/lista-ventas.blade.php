@@ -21,6 +21,13 @@
                             <input type="text" class="form-control mb-xl-0 mb-3" id="exampleFormControlInput1"
                                 placeholder="Búsqueda" wire:model="fBusqueda">
                         </div>
+
+                        <div class="col-xl-3 col-sm-6">
+                            <input type="date" class="form-control mb-xl-0 mb-3" id="exampleFormControlInput1"
+                                placeholder="Fecha" wire:model="fFecha">
+                        </div>
+
+
                         <div class="col-xl-3  col-sm-6 mb-3 mb-xl-0">
                             <select class="form-control default-select dashboard-select-2 h-auto wide"
                                 aria-label="Default select example" wire:model="fEstado">
@@ -29,6 +36,11 @@
                                 <option value="5">Anulada</option>
                             </select>
                         </div>
+
+
+                        {{-- fFecha --}}
+
+
                         {{-- <div class="col-xl-3 col-sm-6">
                              <input class="form-control mb-xl-0 mb-3" type="text" id="datepicker">
                         </div> --}}
@@ -37,6 +49,9 @@
                             <button wire:click="rFiltros" class="btn btn-danger light"
                                 title="Click here to remove filter" type="button">Remover filtros</button>
                         </div>
+
+
+
                     </div>
                 </div>
             </div>
@@ -71,6 +86,8 @@
                                 <th>Cliente</th>
                                 <th>Identificación</th>
                                 <th>Sucursal</th>
+                                <th>Usuario</th>
+
                                 <th>Fecha</th>
                                 <th>Total</th>
                                 <th>Tipo</th>
@@ -89,6 +106,7 @@
                                     <td>{{ $venta->cliente->nombre }}</td>
                                     <td>{{ $venta->cliente->documento }}</td>
                                     <td>{{ $venta->sucursal->local }}</td>
+                                    <td>{{ $venta->user->name }}</td>
 
                                     {{-- separar fecha por el espacio  --}}
                                     @php
