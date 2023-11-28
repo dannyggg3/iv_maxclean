@@ -441,6 +441,7 @@
                             <ul aria-expanded="false">
                                 <li><a href="/reporte-productos">Productos</a></li>
                                 <li><a href="/reporte-stock-alerta">Stock alerta</a></li>
+                                <li><a href="/reporte-ganancia">Producto Ganancia</a></li>
                             </ul>
                         </li>
                     @endif
